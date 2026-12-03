@@ -1,17 +1,106 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <!-- Required meta tags -->
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <title>DMC internal site</title>
-    <meta http-equiv="refresh" content="0; URL=https://www.jotform.com/app/223508618956870" />
-  </head>
-  <body>
+<head>
+<meta charset="UTF-8">
+<title>DMC Kiosk Rotator</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background: #0f172a;
+  }
+  iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    border: none;
+    opacity: 0;
+    transition: opacity 0.4s ease-in-out;
+  }
+  iframe.visible {
+    opacity: 1;
+  }
+</style>
+</head>
+<body>
+  <iframe id="frameA" class="visible"></iframe>
+  <iframe id="frameB"></iframe>
 
-    <div class="container" style="margin-top: 5%;">
-     <a href="https://www.jotform.com/app/223508618956870">Go to page</a>
-    </div>
+<script>
+  // Configure your slide filenames and display durations (in milliseconds)
+const slides = [
+  { file: "consultation.html", duration: 18000 },
+  { file: "nurse_other_price.html", duration: 18000 },
+  { file: "holiday_closure.html", duration: 15000 },
 
-  </body>
+  // Urgent Safety & Immediate Arrival Actions
+  { file: "redflags.html", duration: 15000 },
+  { file: "respiratory-symptoms.html", duration: 15000 },
+  { file: "checkin-reminder.html", duration: 15000 },
+  { file: "update-contact.html", duration: 15000 },
+  // Appointment Flow, Fees & Policies
+  { file: "enrolment.html", duration: 15000 },
+  { file: "appointment-guidelines.html", duration: 15000 },
+  { file: "lab_results_policy.html", duration: 15000 },
+
+  //Break
+  { file: "consultation.html", duration: 18000 },
+  { file: "nurse_other_price.html", duration: 18000 },
+  { file: "holiday_closure.html", duration: 15000 },
+
+  // Self-Service, After-Hours & Support
+  { file: "mobile_app.html", duration: 15000 },
+  { file: "online-gp.html", duration: 15000 },
+  { file: "hip.html", duration: 15000 },
+
+  // Preventative Screening & Vaccines
+  { file: "bowel-screening.html", duration: 15000 },
+  { file: "breast-screening.html", duration: 15000 },
+ // { file: "flu.html", duration: 15000 },
+  { file: "shingrix.html", duration: 15000 },
+
+  //Break
+  { file: "consultation.html", duration: 18000 },
+  { file: "nurse_other_price.html", duration: 18000 },
+  { file: "holiday_closure.html", duration: 15000 },
+
+  // Security, Privacy & Feedback
+  { file: "scam_warning.html", duration: 15000 },
+  { file: "privacy_statement.html", duration: 15000 },
+  { file: "complaints.html", duration: 15000 }
+];
+  let current = 0;
+  let activeFrame = document.getElementById("frameA");
+  let bufferFrame = document.getElementById("frameB");
+
+  // Load initial slide immediately
+  activeFrame.src = slides[0].file;
+
+  function showNextSlide() {
+    const nextIndex = (current + 1) % slides.length;
+    // Preload next slide into hidden buffer iframe (cache-busted so edits appear automatically)
+    bufferFrame.src = slides[nextIndex].file + "?t=" + Date.now();
+
+    bufferFrame.onload = () => {
+      bufferFrame.classList.add("visible");
+      activeFrame.classList.remove("visible");
+
+      // Swap references
+      const temp = activeFrame;
+      activeFrame = bufferFrame;
+      bufferFrame = temp;
+      current = nextIndex;
+
+      setTimeout(showNextSlide, slides[current].duration);
+    };
+  }
+
+  setTimeout(showNextSlide, slides[0].duration);
+</script>
+</body>
 </html>
+

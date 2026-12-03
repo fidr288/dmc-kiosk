@@ -1,0 +1,553 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Urgent Symptoms Warning - Dominion Medical Centre</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  background-color: #fef2f2;
+  color: #0f172a;
+}
+
+.container {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  width: 100%;
+  height: 100%;
+  padding: 1.8vh 2vw;
+  gap: 1.4vh;
+}
+
+/* Header */
+.header {
+  background-color: #b91c1c;
+  color: #ffffff;
+  border-radius: 1.1vh;
+  padding: 1.2vh 1.8vw;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header-title {
+  font-size: min(2.15vw, 3.7vh);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+
+.header-title span {
+  color: #fef08a;
+  margin-left: 1vw;
+  font-weight: 700;
+}
+
+.clinic-name {
+  font-size: min(1.4vw, 2.5vh);
+  font-weight: 600;
+  color: #fee2e2;
+  white-space: nowrap;
+}
+
+/* Main columns */
+.columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5vw;
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+.card {
+  background: #ffffff;
+  border: 0.3vh solid #fca5a5;
+  border-radius: 1.1vh;
+  padding: 1.8vh 1.8vw;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+  gap: 1.2vh;
+}
+
+.card-top {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.9vw;
+  border-bottom: 0.2vh solid #fee2e2;
+  padding-bottom: 1.1vh;
+  margin-bottom: 1.1vh;
+  flex-shrink: 0;
+}
+
+.icon-badge {
+  background-color: #fef2f2;
+  color: #b91c1c;
+  border: 0.2vh solid #fca5a5;
+  border-radius: 0.9vh;
+  width: 5.2vh;
+  height: 5.2vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.icon-badge svg {
+  width: 65%;
+  height: 65%;
+  display: block;
+}
+
+.card-header h2 {
+  font-size: min(1.9vw, 3.3vh);
+  font-weight: 800;
+  color: #7f1d1d;
+  line-height: 1.15;
+}
+
+.intro-text {
+  font-size: min(1.4vw, 2.45vh);
+  color: #1e293b;
+  line-height: 1.3;
+  margin-bottom: 1.2vh;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+/* Symptoms */
+.symptoms-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: 1vh 0.9vw;
+  flex: 1;
+  min-height: 0;
+}
+
+.symptom-box {
+  background-color: #fff1f2;
+  border: 0.2vh solid #fecdd3;
+  border-radius: 0.8vh;
+  padding: 0.8vh 1vw;
+  display: flex;
+  align-items: center;
+  gap: 0.7vw;
+  font-size: min(1.36vw, 2.4vh);
+  font-weight: 800;
+  color: #881337;
+  min-height: 0;
+  line-height: 1.2;
+}
+
+.symptom-box .svg-icon {
+  width: min(2.1vw, 3.5vh);
+  height: min(2.1vw, 3.5vh);
+  min-width: 2.6vh;
+  min-height: 2.6vh;
+  flex-shrink: 0;
+  color: #be123c;
+}
+
+.symptom-box .svg-icon svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Callouts */
+.callouts {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1vh;
+  flex-shrink: 0;
+}
+
+.callout-action {
+  background-color: #b91c1c;
+  border-left: 0.45vw solid #fef08a;
+  border-radius: 0.6vh;
+  padding: 1.25vh 1.3vw;
+  font-size: min(1.42vw, 2.48vh);
+  line-height: 1.3;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.callout-action strong {
+  font-weight: 800;
+  color: #fef08a;
+}
+
+.callout-111 {
+  background-color: #fef3c7;
+  border-left: 0.45vw solid #d97706;
+  border-radius: 0.6vh;
+  padding: 1.15vh 1.3vw;
+  font-size: min(1.32vw, 2.3vh);
+  line-height: 1.3;
+  color: #78350f;
+  font-weight: 600;
+}
+
+.callout-111 strong {
+  font-weight: 800;
+  color: #451a03;
+}
+
+/* Footer */
+.footer {
+  background-color: #0f172a;
+  color: #ffffff;
+  border-radius: 1vh;
+  padding: 1.05vh 1.6vw;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35vh;
+}
+
+.en-footer {
+  font-size: min(1.35vw, 2.35vh);
+  font-weight: 700;
+  color: #fef08a;
+  line-height: 1.2;
+}
+
+.zh-footer {
+  font-size: min(1.25vw, 2.2vh);
+  font-weight: 600;
+  color: #f8fafc;
+  line-height: 1.2;
+}
+
+/* SVG emergency icon */
+svg {
+  overflow: visible;
+}
+
+@media print {
+  html, body {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-title">
+      Urgent Medical Symptoms? Tell Us Immediately
+      <span>出现紧急症状？请立即告知工作人员</span>
+    </div>
+    <div class="clinic-name">Dominion Medical Centre</div>
+  </header>
+
+  <main class="columns">
+
+    <!-- ENGLISH CARD -->
+    <section class="card">
+
+      <div class="card-top">
+
+        <div class="card-header">
+
+          <div class="icon-badge">
+            <!-- Emergency warning icon -->
+            <svg viewBox="0 0 48 48" fill="none"
+                 stroke="currentColor" stroke-width="3.5"
+                 stroke-linecap="round" stroke-linejoin="round">
+              <path d="M24 5L44 40H4L24 5Z"/>
+              <path d="M24 17V27"/>
+              <circle cx="24" cy="34" r="1.5" fill="currentColor"/>
+            </svg>
+          </div>
+
+          <h2>Do Not Sit &amp; Wait in Line</h2>
+        </div>
+
+        <p class="intro-text">
+          Please alert Reception or a Nurse straight away if you or someone with you has:
+        </p>
+
+        <div class="symptoms-grid">
+
+          <div class="symptom-box">
+            <span class="svg-icon">
+              <!-- Heart / chest pain -->
+              <svg viewBox="0 0 48 48" fill="none"
+                   stroke="currentColor" stroke-width="3"
+                   stroke-linecap="round" stroke-linejoin="round">
+                <path d="M24 41S5 29 5 16C5 5 19 3 24 14C29 3 43 5 43 16C43 29 24 41 24 41Z"/>
+                <path d="M7 24H17L21 17L27 30L31 23H41"/>
+              </svg>
+            </span>
+            Chest Pain or Tightness
+          </div>
+
+          <div class="symptom-box">
+            <span class="svg-icon">
+              <!-- Lungs / breathing -->
+              <svg viewBox="0 0 48 48" fill="none"
+                   stroke="currentColor" stroke-width="3"
+                   stroke-linecap="round" stroke-linejoin="round">
+                <path d="M24 8V25"/>
+                <path d="M20 15C14 13 11 20 8 28C4 38 12 43 20 38C23 36 24 31 24 25"/>
+                <path d="M28 15C34 13 37 20 40 28C44 38 36 43 28 38C25 36 24 31 24 25"/>
+                <path d="M20 15L17 24M28 15L31 24"/>
+              </svg>
+            </span>
+            Shortness of Breath
+          </div>
+
+          <div class="symptom-box">
+            <span class="svg-icon">
+              <!-- Brain / stroke -->
+              <svg viewBox="0 0 48 48" fill="none"
+                   stroke="currentColor" stroke-width="3"
+                   stroke-linecap="round" stroke-linejoin="round">
+                <path d="M24 7C17 2 10 9 12 15C5 18 7 28 13 30C10 38 18 43 24 39"/>
+                <path d="M24 7C31 2 38 9 36 15C43 18 41 28 35 30C38 38 30 43 24 39"/>
+                <path d="M24 7V40"/>
+                <path d="M13 19L19 22M35 19L29 22"/>
+                <path d="M14 31L20 29M34 31L28 29"/>
+              </svg>
+            </span>
+            Stroke Signs<br>Face drooping; Arm weakness; Speech difficulties
+          </div>
+
+          <div class="symptom-box">
+            <span class="svg-icon">
+              <!-- Dizziness -->
+              <svg viewBox="0 0 48 48" fill="none"
+                   stroke="currentColor" stroke-width="3"
+                   stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="24" cy="25" r="13"/>
+                <path d="M19 22H19.1M29 22H29.1"/>
+                <path d="M19 32Q24 27 29 32"/>
+                <path d="M10 8L5 5M38 8L43 5M24 3V1"/>
+              </svg>
+            </span>
+            Fainting, Dizziness or Collapse
+          </div>
+
+          <div class="symptom-box">
+            <span class="svg-icon">
+              <!-- Blood drop -->
+              <svg viewBox="0 0 48 48" fill="none"
+                   stroke="currentColor" stroke-width="3"
+                   stroke-linecap="round" stroke-linejoin="round">
+                <path d="M24 4C24 4 10 22 10 30C10 39 16 44 24 44C32 44 38 39 38 30C38 22 24 4 24 4Z"/>
+                <path d="M17 31C17 35 20 38 24 38"/>
+              </svg>
+            </span>
+            Heavy Bleeding or Severe Pain
+          </div>
+
+          <div class="symptom-box">
+            <span class="svg-icon">
+              <!-- Allergy warning -->
+              <svg viewBox="0 0 48 48" fill="none"
+                   stroke="currentColor" stroke-width="3"
+                   stroke-linecap="round" stroke-linejoin="round">
+                <path d="M24 4L45 42H3L24 4Z"/>
+                <path d="M24 17V28"/>
+                <circle cx="24" cy="35" r="1.5" fill="currentColor"/>
+              </svg>
+            </span>
+            Severe Allergic Reaction / Swelling
+          </div>
+
+        </div>
+      </div>
+
+      <div class="callouts">
+
+        <div class="callout-action">
+          <strong>Act Now:</strong>
+          Walk straight to the <strong>Front Desk</strong>
+          (you do not need to queue) so our clinical team can assess you urgently.
+        </div>
+
+        <div class="callout-111">
+          <strong>Life-Threatening Emergency?</strong>
+          Call <strong>111</strong> immediately for an ambulance.
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- CHINESE CARD -->
+    <section class="card">
+
+      <div class="card-top">
+
+        <div class="card-header">
+
+          <div class="icon-badge">
+            <!-- Emergency warning icon -->
+            <svg viewBox="0 0 48 48" fill="none"
+                 stroke="currentColor" stroke-width="3.5"
+                 stroke-linecap="round" stroke-linejoin="round">
+              <path d="M24 5L44 40H4L24 5Z"/>
+              <path d="M24 17V27"/>
+              <circle cx="24" cy="34" r="1.5" fill="currentColor"/>
+            </svg>
+          </div>
+
+          <h2>请勿排队或干坐等待</h2>
+        </div>
+
+        <p class="intro-text">
+          如果您或陪同人员出现以下任何症状，请立即通知前台或护士：
+        </p>
+
+        <div class="symptoms-grid">
+
+          <div class="symptom-box">
+            <span class="svg-icon">
+              <svg viewBox="0 0 48 48" fill="none"
+                   stroke="currentColor" stroke-width="3"
+                   stroke-linecap="round" stroke-linejoin="round">
+                <path d="M24 41S5 29 5 16C5 5 19 3 24 14C29 3 43 5 43 16C43 29 24 41 24 41Z"/>
+                <path d="M7 24H17L21 17L27 30L31 23H41"/>
+              </svg>
+            </span>
+            胸痛、胸闷或压迫感
+          </div>
+
+          <div class="symptom-box">
+            <span class="svg-icon">
+              <svg viewBox="0 0 48 48" fill="none"
+                   stroke="currentColor" stroke-width="3"
+                   stroke-linecap="round" stroke-linejoin="round">
+                <path d="M24 8V25"/>
+                <path d="M20 15C14 13 11 20 8 28C4 38 12 43 20 38C23 36 24 31 24 25"/>
+                <path d="M28 15C34 13 37 20 40 28C44 38 36 43 28 38C25 36 24 31 24 25"/>
+                <path d="M20 15L17 24M28 15L31 24"/>
+              </svg>
+            </span>
+            呼吸困难或气促
+          </div>
+
+          <div class="symptom-box">
+            <span class="svg-icon">
+              <svg viewBox="0 0 48 48" fill="none"
+                   stroke="currentColor" stroke-width="3"
+                   stroke-linecap="round" stroke-linejoin="round">
+                <path d="M24 7C17 2 10 9 12 15C5 18 7 28 13 30C10 38 18 43 24 39"/>
+                <path d="M24 7C31 2 38 9 36 15C43 18 41 28 35 30C38 38 30 43 24 39"/>
+                <path d="M24 7V40"/>
+                <path d="M13 19L19 22M35 19L29 22"/>
+                <path d="M14 31L20 29M34 31L28 29"/>
+              </svg>
+            </span>
+            中风征兆（口角歪斜、单侧无力、言语不清）
+          </div>
+
+          <div class="symptom-box">
+            <span class="svg-icon">
+              <svg viewBox="0 0 48 48" fill="none"
+                   stroke="currentColor" stroke-width="3"
+                   stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="24" cy="25" r="13"/>
+                <path d="M19 22H19.1M29 22H29.1"/>
+                <path d="M19 32Q24 27 29 32"/>
+                <path d="M10 8L5 5M38 8L43 5M24 3V1"/>
+              </svg>
+            </span>
+            昏厥、剧烈头晕或虚脱
+          </div>
+
+          <div class="symptom-box">
+            <span class="svg-icon">
+              <svg viewBox="0 0 48 48" fill="none"
+                   stroke="currentColor" stroke-width="3"
+                   stroke-linecap="round" stroke-linejoin="round">
+                <path d="M24 4C24 4 10 22 10 30C10 39 16 44 24 44C32 44 38 39 38 30C38 22 24 4 24 4Z"/>
+                <path d="M17 31C17 35 20 38 24 38"/>
+              </svg>
+            </span>
+            大量出血或剧烈疼痛
+          </div>
+
+          <div class="symptom-box">
+            <span class="svg-icon">
+              <svg viewBox="0 0 48 48" fill="none"
+                   stroke="currentColor" stroke-width="3"
+                   stroke-linecap="round" stroke-linejoin="round">
+                <path d="M24 4L45 42H3L24 4Z"/>
+                <path d="M24 17V28"/>
+                <circle cx="24" cy="35" r="1.5" fill="currentColor"/>
+              </svg>
+            </span>
+            严重过敏反应或面部/喉部肿胀
+          </div>
+
+        </div>
+      </div>
+
+      <div class="callouts">
+
+        <div class="callout-action">
+          <strong>立即求助：</strong>
+          请直接前往<strong>前台接待处</strong>（无需排队），以便医护人员第一时间为您优先评估。
+        </div>
+
+        <div class="callout-111">
+          <strong>危及生命的紧急情况？</strong>
+          请立即拨打急救电话 <strong>111</strong> 呼叫救护车。
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="en-footer">
+      Feeling unwell while waiting? Let Reception know immediately — your safety comes first.
+    </div>
+
+    <div class="zh-footer">
+      候诊期间若感到身体明显不适，请立即告知前台工作人员——您的安全永远是第一位。
+    </div>
+  </footer>
+
+</div>
+
+</body>
+</html>
+

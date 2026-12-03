@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nursing &amp; Other Services | Dominion Medical Centre</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background-color: #f8fafc;
+    color: #0f172a;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  }
+
+  .container {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    width: 100vw;
+    height: 100vh;
+    padding: 1.8vh 2.2vw;
+    gap: 1.4vh;
+  }
+
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 0.35vh solid #0284c7;
+    padding-bottom: 0.8vh;
+  }
+
+  header h1 {
+    font-size: clamp(1.8rem, 2.5vw, 3rem);
+    font-weight: 800;
+    color: #0f172a;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+
+  header h1 span {
+    color: #0284c7;
+    margin-left: 0.8vw;
+    font-weight: 700;
+  }
+
+  header .clinic-name {
+    font-size: clamp(1.2rem, 1.5vw, 1.8rem);
+    font-weight: 600;
+    color: #475569;
+  }
+
+  .tables-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.6vw;
+    min-height: 0;
+    height: 100%;
+  }
+
+  /* Grid-based table so rows strictly divide available vertical height */
+  .price-board {
+    display: grid;
+    background: #ffffff;
+    border: 3px solid #cbd5e1;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    min-height: 0;
+    height: 100%;
+  }
+
+  .price-board.rows-6 {
+    grid-template-rows: auto repeat(6, minmax(0, 1fr));
+  }
+
+  .price-board.rows-7 {
+    grid-template-rows: auto repeat(7, minmax(0, 1fr));
+  }
+
+  .board-head,
+  .board-row {
+    display: grid;
+    grid-template-columns: 60% 40%;
+    align-items: center;
+    padding: 0 1.2vw;
+    min-height: 0;
+  }
+
+  .board-head {
+    background-color: #0f172a;
+    color: #ffffff;
+    padding-top: 1.1vh;
+    padding-bottom: 1.1vh;
+    border-bottom: 2px solid #334155;
+  }
+
+  .board-head div {
+    font-size: clamp(1.3rem, 1.7vw, 2rem);
+    font-weight: 700;
+    line-height: 1.15;
+  }
+
+  .board-head div:last-child {
+    text-align: right;
+  }
+
+  .board-head .zh {
+    font-size: clamp(1.05rem, 1.35vw, 1.55rem);
+    font-weight: 500;
+    color: #38bdf8;
+    margin-left: 0.5vw;
+  }
+
+  .board-row {
+    border-bottom: 2px solid #cbd5e1;
+  }
+
+  .board-row:last-child {
+    border-bottom: none;
+  }
+
+  .board-row:nth-child(odd) {
+    background-color: #f1f5f9;
+  }
+
+  .srv-col {
+    padding-right: 0.6vw;
+    border-right: 2px solid #cbd5e1;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 0;
+  }
+
+  .srv-en {
+    font-size: clamp(1.15rem, 1.48vw, 1.7rem);
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.15;
+  }
+
+  .srv-zh {
+    font-size: clamp(0.95rem, 1.15vw, 1.32rem);
+    font-weight: 500;
+    color: #334155;
+    line-height: 1.15;
+    margin-top: 0.2vh;
+  }
+
+  .fee-col {
+    text-align: right;
+    padding-left: 0.6vw;
+    font-size: clamp(1.4rem, 1.8vw, 2.05rem);
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.15;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100%;
+    min-height: 0;
+  }
+
+  .split-price {
+    font-size: clamp(1.05rem, 1.32vw, 1.48rem);
+    font-weight: 800;
+    line-height: 1.2;
+  }
+
+  .split-price .sub {
+    font-size: clamp(0.9rem, 1.08vw, 1.22rem);
+    font-weight: 600;
+    color: #334155;
+  }
+
+  .free-text {
+    color: #15803d;
+  }
+
+  footer {
+    background-color: #e0f2fe;
+    border-left: 0.5vw solid #0284c7;
+    padding: 1vh 1.2vw;
+    font-size: clamp(0.92rem, 1.1vw, 1.26rem);
+    line-height: 1.28;
+    color: #0f172a;
+  }
+
+  footer strong {
+    font-weight: 700;
+  }
+
+  footer .zh-note {
+    display: block;
+    color: #1e293b;
+    margin-top: 0.25vh;
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Nursing &amp; Other Services <span>护理及其他服务</span></h1>
+      <div class="clinic-name">Dominion Medical Centre</div>
+    </header>
+
+    <div class="tables-grid">
+      <!-- Left Board: Nursing Services (6 rows) -->
+      <div class="price-board rows-6">
+        <div class="board-head">
+          <div>Nursing Services <span class="zh">护理服务</span></div>
+          <div>Fee <span class="zh">收费</span></div>
+        </div>
+
+        <div class="board-row">
+          <div class="srv-col">
+            <span class="srv-en">Nurse consultation</span>
+            <span class="srv-zh">护士会诊</span>
+          </div>
+          <div class="fee-col">$10</div>
+        </div>
+
+        <div class="board-row">
+          <div class="srv-col">
+            <span class="srv-en">Smear / speculum</span>
+            <span class="srv-zh">子宫颈抹片 / 妇科检查</span>
+          </div>
+          <div class="fee-col">$25</div>
+        </div>
+
+        <div class="board-row">
+          <div class="srv-col">
+            <span class="srv-en">Vaginal swab</span>
+            <span class="srv-zh">阴道拭子</span>
+          </div>
+          <div class="fee-col">
+            <div class="split-price">
+              $10 <span class="sub">self 自己</span><br>
+              $15 <span class="sub">nurse 护士</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="board-row">
+          <div class="srv-col">
+            <span class="srv-en">Intramuscular injections</span>
+            <span class="srv-zh">药物注射（肌内）</span>
+          </div>
+          <div class="fee-col">$20</div>
+        </div>
+
+        <div class="board-row">
+          <div class="srv-col">
+            <span class="srv-en">Dressings</span>
+            <span class="srv-zh">敷料 / 包扎</span>
+          </div>
+          <div class="fee-col">$20</div>
+        </div>
+
+        <div class="board-row">
+          <div class="srv-col">
+            <span class="srv-en">ECG</span>
+            <span class="srv-zh">心电图</span>
+          </div>
+          <div class="fee-col">$60</div>
+        </div>
+      </div>
+
+      <!-- Right Board: Other Services (7 rows) -->
+      <div class="price-board rows-7">
+        <div class="board-head">
+          <div>Other Services <span class="zh">其他服务</span></div>
+          <div>Fee <span class="zh">收费</span></div>
+        </div>
+
+        <div class="board-row">
+          <div class="srv-col">
+            <span class="srv-en">Removal of IUCD</span>
+            <span class="srv-zh">移除宫内节育器</span>
+          </div>
+          <div class="fee-col">$60</div>
+        </div>
+
+        <div class="board-row">
+          <div class="srv-col">
+            <span class="srv-en">Pregnancy test</span>
+            <span class="srv-zh">怀孕测试</span>
+          </div>
+          <div class="fee-col">
+            <div class="split-price">
+              $10 <span class="sub">negative 阴性</span><br>
+              <span class="free-text">Free 免费</span> <span class="sub">positive 阳性</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="board-row">
+          <div class="srv-col">
+            <span class="srv-en">Minor surgery</span>
+            <span class="srv-zh">小手术</span>
+          </div>
+          <div class="fee-col">$100+</div>
+        </div>
+
+        <div class="board-row">
+          <div class="srv-col">
+            <span class="srv-en">Liquid nitrogen</span>
+            <span class="srv-zh">液氮治疗（每10个病变，不足按10个算）</span>
+          </div>
+          <div class="fee-col">
+            <div class="split-price">
+              $20 <span class="sub">/ 10 lesions</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="board-row">
+          <div class="srv-col">
+            <span class="srv-en">Driver medical</span>
+            <span class="srv-zh">驾驶执照体检</span>
+          </div>
+          <div class="fee-col">
+            <div class="split-price">
+              $65 <span class="sub">Registered 注册</span><br>
+              $100 <span class="sub">Casual 非注册</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="board-row">
+          <div class="srv-col">
+            <span class="srv-en">Bus driver medical</span>
+            <span class="srv-zh">公共汽车驾驶执照体检</span>
+          </div>
+          <div class="fee-col">$100</div>
+        </div>
+
+        <div class="board-row">
+          <div class="srv-col">
+            <span class="srv-en">Insurance / work / visa</span>
+            <span class="srv-zh">保险 / 工作 / 签证体检</span>
+          </div>
+          <div class="fee-col">$100+</div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <strong>General Note:</strong> This is a price list for common procedures only. Medical staff will inform you of charges for any special procedures whilst obtaining consent. You have the right to decline any procedure; please discuss any questions with our medical staff.
+      <span class="zh-note">这个价格表只包括普通医疗程序的收费。医务人员在展开特别医疗程序之前会告知费用和征求同意。您有权利拒绝任何治疗，如有任何疑问请与我们的医务人员讨论。</span>
+    </footer>
+  </div>
+</body>
+</html>

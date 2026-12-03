@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shingles Vaccine (Shingrix) | Dominion Medical Centre</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background-color: #f8fafc;
+    color: #0f172a;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  }
+
+  .container {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    width: 100vw;
+    height: 100vh;
+    padding: 2vh 2.2vw;
+    gap: 1.6vh;
+  }
+
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #1d4ed8;
+    color: #ffffff;
+    padding: 1.4vh 1.8vw;
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(29, 78, 216, 0.22);
+  }
+
+  header h1 {
+    font-size: clamp(1.85rem, 2.45vw, 2.9rem);
+    font-weight: 800;
+    line-height: 1.15;
+  }
+
+  header h1 span {
+    margin-left: 1vw;
+    font-size: clamp(1.45rem, 1.9vw, 2.3rem);
+    font-weight: 700;
+    color: #bfdbfe;
+  }
+
+  header .clinic-name {
+    font-size: clamp(1.2rem, 1.55vw, 1.85rem);
+    font-weight: 600;
+    color: #dbeafe;
+  }
+
+  .columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.6vw;
+    min-height: 0;
+    height: 100%;
+  }
+
+  .card {
+    display: grid;
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+    background: #ffffff;
+    border: 3px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 2vh 1.8vw;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    gap: 1.5vh;
+    min-height: 0;
+    height: 100%;
+  }
+
+  .info-box {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background-color: #f8fafc;
+    border-left: 0.45vw solid #1d4ed8;
+    padding: 1.4vh 1.4vw;
+    border-radius: 8px;
+    min-height: 0;
+  }
+
+  .info-box.free-highlight {
+    background-color: #ecfdf5;
+    border-left-color: #15803d;
+  }
+
+  .info-title {
+    font-size: clamp(1.3rem, 1.68vw, 2rem);
+    font-weight: 800;
+    color: #1d4ed8;
+    margin-bottom: 0.4vh;
+    line-height: 1.18;
+  }
+
+  .info-box.free-highlight .info-title {
+    color: #15803d;
+  }
+
+  .info-text {
+    font-size: clamp(1.15rem, 1.48vw, 1.75rem);
+    line-height: 1.35;
+    font-weight: 600;
+    color: #1e293b;
+  }
+
+  .info-text strong {
+    color: #0f172a;
+    font-weight: 800;
+  }
+
+  footer {
+    background-color: #0f172a;
+    color: #ffffff;
+    padding: 1.2vh 1.6vw;
+    border-radius: 10px;
+    font-size: clamp(1rem, 1.25vw, 1.48rem);
+    line-height: 1.32;
+    text-align: center;
+  }
+
+  footer strong {
+    color: #93c5fd;
+    font-weight: 800;
+  }
+
+  footer .zh-footer {
+    display: block;
+    color: #e2e8f0;
+    margin-top: 0.25vh;
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>
+        Shingles Vaccine (Shingrix) <span>带状疱疹疫苗（蛇针）</span>
+      </h1>
+      <div class="clinic-name">Dominion Medical Centre</div>
+    </header>
+
+    <div class="columns">
+      <!-- English Column -->
+      <div class="card">
+        <div class="info-box free-highlight">
+          <div class="info-title">Free at Age 65</div>
+          <div class="info-text">
+            Funded (free) for anyone aged <strong>65 years</strong>.
+          </div>
+        </div>
+
+        <div class="info-box">
+          <div class="info-title">2 Doses Required</div>
+          <div class="info-text">
+            Given as <strong>2 doses</strong>, spaced <strong>2 to 6 months apart</strong>.
+          </div>
+        </div>
+
+        <div class="info-box">
+          <div class="info-title">Other Eligible Conditions</div>
+          <div class="info-text">
+            Certain immunocompromised people aged <strong>18+</strong> are also eligible — <strong>please ask our nurse</strong> to check.
+          </div>
+        </div>
+      </div>
+
+      <!-- Chinese Column -->
+      <div class="card">
+        <div class="info-box free-highlight">
+          <div class="info-title">65岁免费接种</div>
+          <div class="info-text">
+            凡年满 <strong>65岁</strong> 即可享受公费<strong>免费接种</strong>。
+          </div>
+        </div>
+
+        <div class="info-box">
+          <div class="info-title">共需接种两剂</div>
+          <div class="info-text">
+            全程需接种 <strong>2剂</strong>，两剂之间相隔 <strong>2至6个月</strong>。
+          </div>
+        </div>
+
+        <div class="info-box">
+          <div class="info-title">其他符合免费条件的情况</div>
+          <div class="info-text">
+            部分 <strong>18岁及以上</strong> 免疫力低下人士亦可免费接种 —— <strong>请向本诊所护士咨询</strong>确认资格。
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <strong>Interested in the Shingles Vaccine?</strong> Speak with our nurse or reception team today.
+      <span class="zh-footer"><strong>想了解或接种带状疱疹疫苗？</strong>欢迎今天向本诊所护士或前台工作人员咨询。</span>
+    </footer>
+  </div>
+</body>
+</html>

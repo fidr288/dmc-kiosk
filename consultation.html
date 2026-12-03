@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Consultations | Dominion Medical Centre</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background-color: #f8fafc;
+    color: #0f172a;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  }
+
+  .container {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    width: 100vw;
+    height: 100vh;
+    padding: 2vh 2.2vw;
+    gap: 1.6vh;
+  }
+
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 0.35vh solid #0284c7;
+    padding-bottom: 0.9vh;
+  }
+
+  header h1 {
+    font-size: clamp(2rem, 2.8vw, 3.3rem);
+    font-weight: 800;
+    color: #0f172a;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+
+  header h1 span {
+    color: #0284c7;
+    margin-left: 0.8vw;
+    font-weight: 700;
+  }
+
+  header .clinic-name {
+    font-size: clamp(1.25rem, 1.6vw, 1.9rem);
+    font-weight: 600;
+    color: #475569;
+  }
+
+  /* Grid-based price board so all 5 rows strictly divide available vertical height */
+  .price-board {
+    display: grid;
+    grid-template-rows: auto repeat(5, minmax(0, 1fr));
+    background: #ffffff;
+    border: 3px solid #cbd5e1;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    min-height: 0;
+    height: 100%;
+  }
+
+  .board-head,
+  .board-row {
+    display: grid;
+    grid-template-columns: 37% 21% 21% 21%;
+    align-items: center;
+    min-height: 0;
+  }
+
+  .board-head {
+    background-color: #0f172a;
+    color: #ffffff;
+    border-bottom: 2px solid #334155;
+  }
+
+  .board-head div {
+    font-size: clamp(1.45rem, 1.9vw, 2.3rem);
+    font-weight: 700;
+    padding: 1.4vh 1vw;
+    text-align: center;
+    line-height: 1.15;
+    border-right: 2px solid #334155;
+  }
+
+  .board-head div:first-child {
+    text-align: left;
+    padding-left: 1.8vw;
+  }
+
+  .board-head div:last-child {
+    border-right: none;
+  }
+
+  .board-head .zh {
+    display: block;
+    font-size: clamp(1.15rem, 1.5vw, 1.8rem);
+    font-weight: 500;
+    color: #38bdf8;
+    margin-top: 0.3vh;
+  }
+
+  .board-row {
+    border-bottom: 2px solid #cbd5e1;
+  }
+
+  .board-row:last-child {
+    border-bottom: none;
+  }
+
+  .board-row:nth-child(odd) {
+    background-color: #f1f5f9;
+  }
+
+  .cat-col {
+    padding: 0 1vw 0 1.8vw;
+    border-right: 2px solid #cbd5e1;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 0;
+  }
+
+  .cat-en {
+    font-size: clamp(1.45rem, 1.9vw, 2.3rem);
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.15;
+  }
+
+  .cat-zh {
+    font-size: clamp(1.2rem, 1.55vw, 1.85rem);
+    font-weight: 500;
+    color: #334155;
+    margin-top: 0.3vh;
+    line-height: 1.15;
+  }
+
+  .price-col {
+    text-align: center;
+    padding: 0 0.8vw;
+    border-right: 2px solid #cbd5e1;
+    font-size: clamp(1.9rem, 2.5vw, 3rem);
+    font-weight: 800;
+    color: #0f172a;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 0;
+  }
+
+  .price-col:last-child {
+    border-right: none;
+  }
+
+  .free-badge {
+    color: #15803d;
+    font-size: clamp(1.7rem, 2.25vw, 2.7rem);
+    font-weight: 800;
+    line-height: 1.1;
+  }
+
+  .free-badge span {
+    display: block;
+    font-size: clamp(1.2rem, 1.55vw, 1.8rem);
+    font-weight: 700;
+  }
+
+  footer {
+    background-color: #e0f2fe;
+    border-left: 0.5vw solid #0284c7;
+    padding: 1.1vh 1.4vw;
+    font-size: clamp(1rem, 1.25vw, 1.5rem);
+    line-height: 1.32;
+    color: #0f172a;
+  }
+
+  footer strong {
+    font-weight: 700;
+  }
+
+  footer .zh-note {
+    display: block;
+    color: #1e293b;
+    margin-top: 0.25vh;
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Consultations* <span>会诊*</span></h1>
+      <div class="clinic-name">Dominion Medical Centre</div>
+    </header>
+
+    <div class="price-board">
+      <div class="board-head">
+        <div>Patient Category <span class="zh">类别</span></div>
+        <div>0–13 yrs <span class="zh">0–13 岁</span></div>
+        <div>14–17 yrs <span class="zh">14–17 岁</span></div>
+        <div>18+ yrs <span class="zh">18+ 岁</span></div>
+      </div>
+
+      <div class="board-row">
+        <div class="cat-col">
+          <span class="cat-en">Enrolled + CSC</span>
+          <span class="cat-zh">注册病人 + CSC</span>
+        </div>
+        <div class="price-col"><div class="free-badge">Free<span>免费</span></div></div>
+        <div class="price-col">$13.50</div>
+        <div class="price-col">$20</div>
+      </div>
+
+      <div class="board-row">
+        <div class="cat-col">
+          <span class="cat-en">Enrolled (no CSC)</span>
+          <span class="cat-zh">注册病人（无CSC）</span>
+        </div>
+        <div class="price-col"><div class="free-badge">Free<span>免费</span></div></div>
+        <div class="price-col">$13.50</div>
+        <div class="price-col">$30</div>
+      </div>
+
+      <div class="board-row">
+        <div class="cat-col">
+          <span class="cat-en">Repeat Script</span>
+          <span class="cat-zh">重复处方</span>
+        </div>
+        <div class="price-col"><div class="free-badge">Free<span>免费</span></div></div>
+        <div class="price-col">$10</div>
+        <div class="price-col">$15</div>
+      </div>
+
+      <div class="board-row">
+        <div class="cat-col">
+          <span class="cat-en">Casual</span>
+          <span class="cat-zh">非注册病人</span>
+        </div>
+        <div class="price-col"><div class="free-badge">Free<span>免费</span></div></div>
+        <div class="price-col">$50</div>
+        <div class="price-col">$70</div>
+      </div>
+
+      <div class="board-row">
+        <div class="cat-col">
+          <span class="cat-en">Overseas</span>
+          <span class="cat-zh">非居民</span>
+        </div>
+        <div class="price-col">$120</div>
+        <div class="price-col">$120</div>
+        <div class="price-col">$120</div>
+      </div>
+    </div>
+
+    <footer>
+      <strong>* Appointment Duration:</strong> Fees are based on a standard 15-minute consultation. Please book a double appointment if you require more time.
+      <span class="zh-note">收费标准基于15 分钟的标准问诊。如需更多时间，请预约双倍时段。</span>
+    </footer>
+  </div>
+</body>
+</html>

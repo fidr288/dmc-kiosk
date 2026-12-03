@@ -1,0 +1,555 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Update Your Contact Details - Dominion Medical Centre</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+        Roboto, "Noto Sans SC", "Microsoft YaHei", sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+
+    .container {
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr) auto;
+      width: 100vw;
+      height: 100vh;
+      padding: 1.8vh 2vw;
+      gap: 1.4vh;
+    }
+
+    /* Header */
+    .header {
+      background-color: #4338ca;
+      color: #ffffff;
+      border-radius: 1.1vh;
+      padding: 1.2vh 1.8vw;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .header-title {
+      font-size: min(2.2vw, 3.8vh);
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      line-height: 1.15;
+    }
+
+    .header-title span {
+      color: #c7d2fe;
+      margin-left: 1vw;
+      font-weight: 700;
+    }
+
+    .clinic-name {
+      font-size: min(1.4vw, 2.5vh);
+      font-weight: 600;
+      color: #e0e7ff;
+    }
+
+    /* Main Grid */
+    .columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5vw;
+      min-height: 0;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .card {
+      background: #ffffff;
+      border: 0.28vh solid #cbd5e1;
+      border-radius: 1.1vh;
+      padding: 1.8vh 1.8vw;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 0;
+      height: 100%;
+      overflow: hidden;
+      gap: 1.2vh;
+    }
+
+    .card-top {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      flex: 1;
+    }
+
+    /* Card Header */
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 0.9vw;
+      border-bottom: 0.2vh solid #e2e8f0;
+      padding-bottom: 1.1vh;
+      margin-bottom: 1.1vh;
+      flex-shrink: 0;
+    }
+
+    .icon-badge {
+      background-color: #eef2ff;
+      color: #4338ca;
+      border: 0.2vh solid #c7d2fe;
+      border-radius: 0.9vh;
+      width: 5.2vh;
+      height: 5.2vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* CSS Document Icon */
+    .document-icon {
+      width: 2.3vh;
+      height: 2.8vh;
+      border: 0.28vh solid #4338ca;
+      border-radius: 0.3vh;
+      position: relative;
+      background: #ffffff;
+    }
+
+    .document-icon::before,
+    .document-icon::after {
+      content: "";
+      position: absolute;
+      left: 0.4vh;
+      width: 1.1vh;
+      height: 0.16vh;
+      background: #4338ca;
+    }
+
+    .document-icon::before {
+      top: 0.7vh;
+    }
+
+    .document-icon::after {
+      top: 1.3vh;
+      box-shadow: 0 0.6vh 0 #4338ca;
+    }
+
+    .card-header h2 {
+      font-size: min(2vw, 3.5vh);
+      font-weight: 800;
+      color: #1e1b4b;
+      line-height: 1.15;
+    }
+
+    /* Intro Text */
+    .intro-text {
+      font-size: min(1.45vw, 2.55vh);
+      color: #334155;
+      line-height: 1.3;
+      margin-bottom: 1.2vh;
+      font-weight: 500;
+      flex-shrink: 0;
+    }
+
+    /* Details Grid */
+    .details-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: repeat(3, minmax(0, 1fr));
+      gap: 1vh 0.9vw;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .detail-box {
+      background-color: #f8fafc;
+      border: 0.2vh solid #e2e8f0;
+      border-radius: 0.8vh;
+      padding: 0.8vh 1vw;
+      display: flex;
+      align-items: center;
+      gap: 0.7vw;
+      font-size: min(1.38vw, 2.45vh);
+      font-weight: 700;
+      color: #0f172a;
+      min-height: 0;
+      line-height: 1.2;
+    }
+
+    /* CSS Icon Container */
+    .detail-icon {
+      width: 3.2vh;
+      height: 3.2vh;
+      min-width: 3.2vh;
+      border-radius: 0.6vh;
+      background: #eef2ff;
+      border: 0.18vh solid #c7d2fe;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #4338ca;
+      position: relative;
+    }
+
+    /* Phone Icon */
+    .phone-icon::before {
+      content: "";
+      width: 1.15vh;
+      height: 2vh;
+      border: 0.23vh solid #4338ca;
+      border-radius: 0.25vh;
+      position: absolute;
+    }
+
+    .phone-icon::after {
+      content: "";
+      width: 0.3vh;
+      height: 0.3vh;
+      border-radius: 50%;
+      background: #4338ca;
+      position: absolute;
+      bottom: 0.4vh;
+    }
+
+    /* Home Address Icon */
+    .home-icon::before {
+      content: "";
+      position: absolute;
+      width: 1.35vh;
+      height: 1.35vh;
+      border-top: 0.25vh solid #4338ca;
+      border-left: 0.25vh solid #4338ca;
+      transform: rotate(45deg);
+      top: 0.55vh;
+    }
+
+    .home-icon::after {
+      content: "";
+      position: absolute;
+      width: 1.35vh;
+      height: 1.1vh;
+      background: #4338ca;
+      bottom: 0.4vh;
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+    }
+
+    /* Email Icon */
+    .email-icon::before {
+      content: "";
+      position: absolute;
+      width: 1.8vh;
+      height: 1.25vh;
+      border: 0.2vh solid #4338ca;
+      border-radius: 0.2vh;
+    }
+
+    .email-icon::after {
+      content: "";
+      position: absolute;
+      width: 0.9vh;
+      height: 0.9vh;
+      border-right: 0.18vh solid #4338ca;
+      border-bottom: 0.18vh solid #4338ca;
+      transform: rotate(45deg);
+      top: 0.45vh;
+    }
+
+    /* Emergency Contact Icon */
+    .contact-icon::before {
+      content: "";
+      position: absolute;
+      width: 1.15vh;
+      height: 1.15vh;
+      border: 0.2vh solid #4338ca;
+      border-radius: 50%;
+      top: 0.35vh;
+    }
+
+    .contact-icon::after {
+      content: "";
+      position: absolute;
+      width: 1.8vh;
+      height: 0.8vh;
+      border: 0.2vh solid #4338ca;
+      border-radius: 1vh 1vh 0.2vh 0.2vh;
+      bottom: 0.35vh;
+    }
+
+    /* Community Services Card Icon */
+    .card-icon::before {
+      content: "";
+      position: absolute;
+      width: 1.65vh;
+      height: 1.2vh;
+      border: 0.2vh solid #4338ca;
+      border-radius: 0.2vh;
+      transform: rotate(-8deg);
+    }
+
+    .card-icon::after {
+      content: "";
+      position: absolute;
+      width: 0.8vh;
+      height: 0.2vh;
+      background: #4338ca;
+      bottom: 0.75vh;
+    }
+
+    /* Legal Name Icon */
+    .person-icon::before {
+      content: "";
+      position: absolute;
+      width: 0.85vh;
+      height: 0.85vh;
+      border: 0.2vh solid #4338ca;
+      border-radius: 50%;
+      top: 0.35vh;
+    }
+
+    .person-icon::after {
+      content: "";
+      position: absolute;
+      width: 1.7vh;
+      height: 0.8vh;
+      border: 0.2vh solid #4338ca;
+      border-radius: 1vh 1vh 0.2vh 0.2vh;
+      bottom: 0.35vh;
+    }
+
+    /* Callouts */
+    .callouts {
+      display: flex;
+      flex-direction: column;
+      gap: 1.1vh;
+      flex-shrink: 0;
+    }
+
+    .callout-why {
+      background-color: #f0f9ff;
+      border-left: 0.45vw solid #0284c7;
+      border-radius: 0.6vh;
+      padding: 1.15vh 1.3vw;
+      font-size: min(1.35vw, 2.35vh);
+      line-height: 1.3;
+      color: #0c4a6e;
+      font-weight: 600;
+    }
+
+    .callout-why strong {
+      font-weight: 800;
+      color: #082f49;
+    }
+
+    .callout-action {
+      background-color: #eef2ff;
+      border-left: 0.45vw solid #4338ca;
+      border-radius: 0.6vh;
+      padding: 1.15vh 1.3vw;
+      font-size: min(1.38vw, 2.4vh);
+      line-height: 1.3;
+      color: #1e1b4b;
+      font-weight: 600;
+    }
+
+    .callout-action strong {
+      font-weight: 800;
+    }
+
+    /* Footer */
+    .footer {
+      background-color: #0f172a;
+      color: #ffffff;
+      border-radius: 1vh;
+      padding: 1.1vh 1.6vw;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35vh;
+    }
+
+    .en-footer {
+      font-size: min(1.38vw, 2.4vh);
+      font-weight: 700;
+      color: #f8fafc;
+      line-height: 1.2;
+    }
+
+    .zh-footer {
+      font-size: min(1.28vw, 2.25vh);
+      font-weight: 600;
+      color: #cbd5e1;
+      line-height: 1.2;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+
+    <!-- Header -->
+    <header class="header">
+      <div class="header-title">
+        Update Your Contact Details
+        <span>更新您的个人联系资料</span>
+      </div>
+      <div class="clinic-name">Dominion Medical Centre</div>
+    </header>
+
+    <!-- Bilingual Columns -->
+    <main class="columns">
+
+      <!-- English Card -->
+      <section class="card">
+        <div class="card-top">
+
+          <div class="card-header">
+            <div class="icon-badge">
+              <div class="document-icon"></div>
+            </div>
+            <h2>Have Your Details Changed?</h2>
+          </div>
+
+          <p class="intro-text">
+            Please let our Reception team know if any of the following details have recently changed:
+          </p>
+
+          <div class="details-grid">
+            <div class="detail-box">
+              <span class="detail-icon phone-icon"></span>
+              Mobile / Home Phone
+            </div>
+
+            <div class="detail-box">
+              <span class="detail-icon home-icon"></span>
+              Home Address
+            </div>
+
+            <div class="detail-box">
+              <span class="detail-icon email-icon"></span>
+              Email Address
+            </div>
+
+            <div class="detail-box">
+              <span class="detail-icon contact-icon"></span>
+              Emergency Contact
+            </div>
+
+            <div class="detail-box">
+              <span class="detail-icon card-icon"></span>
+              Community Services Card
+            </div>
+
+            <div class="detail-box">
+              <span class="detail-icon person-icon"></span>
+              Legal Name
+            </div>
+          </div>
+        </div>
+
+        <div class="callouts">
+          <div class="callout-why">
+            <strong>Why this matters:</strong>
+            Up-to-date details ensure you receive appointment reminders,
+            lab results, recall notices, and repeat prescriptions without delay.
+          </div>
+
+          <div class="callout-action">
+            <strong>How to update:</strong>
+            Simply tell <strong>Reception</strong> today, or email us at
+            <strong>contact@dominionmedical.co.nz</strong>.
+          </div>
+        </div>
+      </section>
+
+      <!-- Simplified Chinese Card -->
+      <section class="card">
+        <div class="card-top">
+
+          <div class="card-header">
+            <div class="icon-badge">
+              <div class="document-icon"></div>
+            </div>
+            <h2>您的个人资料有变更吗？</h2>
+          </div>
+
+          <p class="intro-text">
+            如果您的以下任何个人或联系信息近期有所更改，请及时告知前台工作人员：
+          </p>
+
+          <div class="details-grid">
+            <div class="detail-box">
+              <span class="detail-icon phone-icon"></span>
+              手机或家庭电话
+            </div>
+
+            <div class="detail-box">
+              <span class="detail-icon home-icon"></span>
+              居住地址
+            </div>
+
+            <div class="detail-box">
+              <span class="detail-icon email-icon"></span>
+              电子邮箱 (Email)
+            </div>
+
+            <div class="detail-box">
+              <span class="detail-icon contact-icon"></span>
+              紧急联系人
+            </div>
+
+            <div class="detail-box">
+              <span class="detail-icon card-icon"></span>
+              社区服务卡 (CSC)
+            </div>
+
+            <div class="detail-box">
+              <span class="detail-icon person-icon"></span>
+              法定姓名
+            </div>
+          </div>
+        </div>
+
+        <div class="callouts">
+          <div class="callout-why">
+            <strong>为什么需要更新：</strong>
+            准确的联系方式能确保您及时收到预约提醒、化验报告通知、
+            复查提醒及重复处方信息，避免延误。
+          </div>
+
+          <div class="callout-action">
+            <strong>如何更新：</strong>
+            请在今日就诊时直接告知<strong>前台接待处</strong>，
+            或发送邮件至 <strong>contact@dominionmedical.co.nz</strong>。
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="en-footer">
+        Moved house or changed your number? Please check your details with Reception today.
+      </div>
+
+      <div class="zh-footer">
+        搬家或更换电话号码了吗？请今天到前台核对并更新您的个人资料。
+      </div>
+    </footer>
+
+  </div>
+</body>
+</html>
+

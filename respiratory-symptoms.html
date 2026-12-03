@@ -1,0 +1,572 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Respiratory Symptoms & Mask Reminder - Dominion Medical Centre</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  background-color: #fef2f2;
+  color: #0f172a;
+}
+
+.container {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  width: 100%;
+  height: 100%;
+  padding: 1.8vh 2vw;
+  gap: 1.4vh;
+}
+
+/* Header */
+.header {
+  background-color: #b91c1c;
+  color: #ffffff;
+  border-radius: 1.1vh;
+  padding: 1.2vh 1.8vw;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header-title {
+  font-size: min(2.15vw, 3.7vh);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+
+.header-title span {
+  color: #fef08a;
+  margin-left: 1vw;
+  font-weight: 700;
+}
+
+.clinic-name {
+  font-size: min(1.4vw, 2.5vh);
+  font-weight: 600;
+  color: #fee2e2;
+  white-space: nowrap;
+}
+
+/* Main content */
+.columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5vw;
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+.card {
+  background: #ffffff;
+  border: 0.3vh solid #fca5a5;
+  border-radius: 1.1vh;
+  padding: 1.8vh 1.8vw;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+  gap: 1.2vh;
+}
+
+.card-top {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.9vw;
+  border-bottom: 0.2vh solid #fee2e2;
+  padding-bottom: 1.1vh;
+  margin-bottom: 1.2vh;
+  flex-shrink: 0;
+}
+
+.icon-badge {
+  background-color: #fef2f2;
+  color: #b91c1c;
+  border: 0.2vh solid #fca5a5;
+  border-radius: 0.9vh;
+  width: 5.2vh;
+  height: 5.2vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.icon-badge svg {
+  width: 70%;
+  height: 70%;
+  display: block;
+}
+
+.card-header h2 {
+  font-size: min(1.9vw, 3.3vh);
+  font-weight: 800;
+  color: #7f1d1d;
+  line-height: 1.15;
+}
+
+/* Symptoms strip */
+.symptoms-strip {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.8vh 0.8vw;
+  margin-bottom: 1.4vh;
+  flex-shrink: 0;
+}
+
+.symptom-tag {
+  background-color: #fff1f2;
+  border: 0.2vh solid #fecdd3;
+  border-radius: 0.7vh;
+  padding: 0.75vh 0.9vw;
+  font-size: min(1.32vw, 2.3vh);
+  font-weight: 700;
+  color: #881337;
+  display: flex;
+  align-items: center;
+  gap: 0.6vw;
+  line-height: 1.2;
+}
+
+.symptom-icon {
+  width: 2.8vh;
+  height: 2.8vh;
+  min-width: 2.8vh;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #be123c;
+}
+
+.symptom-icon svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Action steps */
+.steps {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1.4vh;
+  flex: 1;
+  justify-content: center;
+  min-height: 0;
+}
+
+.step-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9vw;
+}
+
+.step-num {
+  background-color: #b91c1c;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: min(1.3vw, 2.3vh);
+  width: 3.5vh;
+  height: 3.5vh;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 0.15vh;
+}
+
+.step-text {
+  font-size: min(1.42vw, 2.5vh);
+  line-height: 1.3;
+  color: #1e293b;
+}
+
+.step-text strong {
+  color: #0f172a;
+  font-weight: 800;
+}
+
+/* Callout */
+.callout-protect {
+  background-color: #fef3c7;
+  border-left: 0.45vw solid #d97706;
+  border-radius: 0.6vh;
+  padding: 1.15vh 1.3vw;
+  font-size: min(1.32vw, 2.3vh);
+  line-height: 1.3;
+  color: #78350f;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.callout-protect strong {
+  font-weight: 800;
+  color: #451a03;
+}
+
+/* Footer */
+.footer {
+  background-color: #0f172a;
+  color: #ffffff;
+  border-radius: 1vh;
+  padding: 1.05vh 1.6vw;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35vh;
+}
+
+.en-footer {
+  font-size: min(1.32vw, 2.3vh);
+  font-weight: 700;
+  color: #fef08a;
+  line-height: 1.2;
+}
+
+.zh-footer {
+  font-size: min(1.22vw, 2.15vh);
+  font-weight: 600;
+  color: #f8fafc;
+  line-height: 1.2;
+}
+
+@media print {
+  html, body {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-title">
+      Cough, Cold or Flu Symptoms?
+      <span>有咳嗽、感冒或发烧症状？</span>
+    </div>
+    <div class="clinic-name">Dominion Medical Centre</div>
+  </header>
+
+  <!-- Bilingual columns -->
+  <main class="columns">
+
+    <!-- ENGLISH CARD -->
+    <section class="card">
+
+      <div class="card-top">
+
+        <div class="card-header">
+
+          <div class="icon-badge">
+            <!-- Face mask SVG -->
+            <svg viewBox="0 0 48 48" fill="none"
+                 stroke="currentColor" stroke-width="2.6"
+                 stroke-linecap="round" stroke-linejoin="round">
+
+              <path d="M10 16C6 14 4 17 5 22C6 26 9 28 13 27"/>
+              <path d="M38 16C42 14 44 17 43 22C42 26 39 28 35 27"/>
+
+              <path d="M12 15C17 12 31 12 36 15V30C30 36 18 36 12 30V15Z"/>
+
+              <path d="M16 20H32"/>
+              <path d="M16 25H32"/>
+              <path d="M19 30H29"/>
+
+            </svg>
+          </div>
+
+          <h2>Please Wear a Mask &amp; Wait Outside</h2>
+
+        </div>
+
+        <!-- Symptoms -->
+        <div class="symptoms-strip">
+
+          <div class="symptom-tag">
+            <span class="symptom-icon">
+              <!-- Cough / sneeze icon -->
+              <svg viewBox="0 0 32 32" fill="none"
+                   stroke="currentColor" stroke-width="2.2"
+                   stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 20C7 12 12 7 19 7C23 7 26 10 26 14"/>
+                <path d="M7 20L4 24"/>
+                <path d="M10 23L8 28"/>
+                <path d="M16 5L17 2"/>
+                <path d="M23 6L26 3"/>
+                <path d="M27 19L30 18"/>
+              </svg>
+            </span>
+            Cough or Sneezing
+          </div>
+
+          <div class="symptom-tag">
+            <span class="symptom-icon">
+              <!-- Thermometer / fever icon -->
+              <svg viewBox="0 0 32 32" fill="none"
+                   stroke="currentColor" stroke-width="2.2"
+                   stroke-linecap="round" stroke-linejoin="round">
+                <path d="M13 19V7A4 4 0 0 1 21 7V19"/>
+                <circle cx="17" cy="23" r="5"/>
+                <path d="M17 12V23"/>
+                <path d="M24 9H28"/>
+                <path d="M24 14H27"/>
+              </svg>
+            </span>
+            Fever or Chills
+          </div>
+
+          <div class="symptom-tag">
+            <span class="symptom-icon">
+              <!-- Throat / voice icon -->
+              <svg viewBox="0 0 32 32" fill="none"
+                   stroke="currentColor" stroke-width="2.2"
+                   stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 4C12 10 10 12 10 17C10 23 13 28 16 28C19 28 22 23 22 17C22 12 20 10 20 4"/>
+                <path d="M13 16C15 14 17 14 19 16"/>
+                <path d="M12 21H20"/>
+                <path d="M5 8L8 10"/>
+                <path d="M24 10L27 8"/>
+              </svg>
+            </span>
+            Sore Throat
+          </div>
+
+          <div class="symptom-tag">
+            <span class="symptom-icon">
+              <!-- Runny nose / water drops icon -->
+              <svg viewBox="0 0 32 32" fill="none"
+                   stroke="currentColor" stroke-width="2.2"
+                   stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12C5 8 10 5 16 5C22 5 27 8 27 12"/>
+                <path d="M9 14C10 19 13 22 16 22C19 22 22 19 23 14"/>
+                <path d="M16 23C16 23 12 27 16 29C20 27 16 23 16 23Z"/>
+              </svg>
+            </span>
+            Runny or Blocked Nose
+          </div>
+
+        </div>
+
+        <!-- Steps -->
+        <ul class="steps">
+
+          <li class="step-item">
+            <div class="step-num">1</div>
+            <div class="step-text">
+              <strong>Put on a face mask</strong> immediately
+              (Please ask for a mask from <strong>Reception</strong>).
+            </div>
+          </li>
+
+          <li class="step-item">
+            <div class="step-num">2</div>
+            <div class="step-text">
+              <strong>Let Reception know</strong> you have arrived—or
+              call us on <strong>09-6204986</strong> from your car.
+            </div>
+          </li>
+
+          <li class="step-item">
+            <div class="step-num">3</div>
+            <div class="step-text">
+              <strong>Please wait outside</strong> or in your car;
+              your doctor or nurse will call or collect you when ready.
+            </div>
+          </li>
+
+        </ul>
+
+      </div>
+
+      <div class="callout-protect">
+        <strong>Thank you for helping protect others:</strong>
+        Wearing a mask and waiting outside keeps babies, elderly,
+        and vulnerable patients safe.
+      </div>
+
+    </section>
+
+    <!-- SIMPLIFIED CHINESE CARD -->
+    <section class="card">
+
+      <div class="card-top">
+
+        <div class="card-header">
+
+          <div class="icon-badge">
+            <!-- Face mask SVG -->
+            <svg viewBox="0 0 48 48" fill="none"
+                 stroke="currentColor" stroke-width="2.6"
+                 stroke-linecap="round" stroke-linejoin="round">
+
+              <path d="M10 16C6 14 4 17 5 22C6 26 9 28 13 27"/>
+              <path d="M38 16C42 14 44 17 43 22C42 26 39 28 35 27"/>
+
+              <path d="M12 15C17 12 31 12 36 15V30C30 36 18 36 12 30V15Z"/>
+
+              <path d="M16 20H32"/>
+              <path d="M16 25H32"/>
+              <path d="M19 30H29"/>
+
+            </svg>
+          </div>
+
+          <h2>请佩戴口罩并在室外等候</h2>
+
+        </div>
+
+        <!-- Symptoms -->
+        <div class="symptoms-strip">
+
+          <div class="symptom-tag">
+            <span class="symptom-icon">
+              <svg viewBox="0 0 32 32" fill="none"
+                   stroke="currentColor" stroke-width="2.2"
+                   stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 20C7 12 12 7 19 7C23 7 26 10 26 14"/>
+                <path d="M7 20L4 24"/>
+                <path d="M10 23L8 28"/>
+                <path d="M16 5L17 2"/>
+                <path d="M23 6L26 3"/>
+                <path d="M27 19L30 18"/>
+              </svg>
+            </span>
+            咳嗽或打喷嚏
+          </div>
+
+          <div class="symptom-tag">
+            <span class="symptom-icon">
+              <svg viewBox="0 0 32 32" fill="none"
+                   stroke="currentColor" stroke-width="2.2"
+                   stroke-linecap="round" stroke-linejoin="round">
+                <path d="M13 19V7A4 4 0 0 1 21 7V19"/>
+                <circle cx="17" cy="23" r="5"/>
+                <path d="M17 12V23"/>
+                <path d="M24 9H28"/>
+                <path d="M24 14H27"/>
+              </svg>
+            </span>
+            发烧或畏寒
+          </div>
+
+          <div class="symptom-tag">
+            <span class="symptom-icon">
+              <svg viewBox="0 0 32 32" fill="none"
+                   stroke="currentColor" stroke-width="2.2"
+                   stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 4C12 10 10 12 10 17C10 23 13 28 16 28C19 28 22 23 22 17C22 12 20 10 20 4"/>
+                <path d="M13 16C15 14 17 14 19 16"/>
+                <path d="M12 21H20"/>
+                <path d="M5 8L8 10"/>
+                <path d="M24 10L27 8"/>
+              </svg>
+            </span>
+            喉咙痛
+          </div>
+
+          <div class="symptom-tag">
+            <span class="symptom-icon">
+              <svg viewBox="0 0 32 32" fill="none"
+                   stroke="currentColor" stroke-width="2.2"
+                   stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12C5 8 10 5 16 5C22 5 27 8 27 12"/>
+                <path d="M9 14C10 19 13 22 16 22C19 22 22 19 23 14"/>
+                <path d="M16 23C16 23 12 27 16 29C20 27 16 23 16 23Z"/>
+              </svg>
+            </span>
+            流鼻涕或鼻塞
+          </div>
+
+        </div>
+
+        <!-- Steps -->
+        <ul class="steps">
+
+          <li class="step-item">
+            <div class="step-num">1</div>
+            <div class="step-text">
+              <strong>请立即佩戴口罩</strong>
+              （请向<strong>前台接待处</strong>索取口罩）。
+            </div>
+          </li>
+
+          <li class="step-item">
+            <div class="step-num">2</div>
+            <div class="step-text">
+              <strong>通知前台您已到达</strong>——您也可以在车内致电
+              <strong>09-6204986</strong> 办理登记。
+            </div>
+          </li>
+
+          <li class="step-item">
+            <div class="step-num">3</div>
+            <div class="step-text">
+              <strong>请移步至室外或车内等候</strong>，
+              医生或护士准备好后会致电或出来接诊。
+            </div>
+          </li>
+
+        </ul>
+
+      </div>
+
+      <div class="callout-protect">
+        <strong>感谢您的配合与体谅：</strong>
+        佩戴口罩并在室外候诊有助于保护婴幼儿、长者及免疫力较弱的病人。
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+
+    <div class="en-footer">
+      Masks available at Reception
+      &bull; Call Reception from outside on 09-6204986 if needed
+    </div>
+
+    <div class="zh-footer">
+      前台备有口罩可供取用
+      &bull; 如需在室外或车内登记，请致电前台 09-6204986
+    </div>
+
+  </footer>
+
+</div>
+
+</body>
+</html>
+

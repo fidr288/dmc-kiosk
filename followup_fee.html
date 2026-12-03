@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reduced-Fee Follow-up Consultations - Dominion Medical Centre</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100vw;
+      height: 100vh;
+      max-height: 100vh;
+      overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", "Microsoft YaHei", sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+
+    .container {
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr) auto;
+      width: 100vw;
+      height: 100vh;
+      max-height: 100vh;
+      padding: 1.8vh 2.2vw;
+      gap: 1.4vh;
+      overflow: hidden;
+    }
+
+    .icon {
+      width: 1.1em;
+      height: 1.1em;
+      display: inline-block;
+      vertical-align: -0.18em;
+      flex-shrink: 0;
+    }
+
+    /* Header */
+    .header {
+      background-color: #0369a1;
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 1.3vh 1.8vw;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5vw;
+      flex-shrink: 0;
+    }
+
+    .header h1 {
+      font-size: clamp(1.6rem, 2.25vw, 2.7rem);
+      font-weight: 800;
+      line-height: 1.15;
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.7vw;
+    }
+
+    .header h1 span {
+      color: #bae6fd;
+      font-weight: 600;
+      font-size: 0.88em;
+    }
+
+    .clinic-name {
+      font-size: clamp(1rem, 1.35vw, 1.65rem);
+      font-weight: 700;
+      color: #e0f2fe;
+      white-space: nowrap;
+      letter-spacing: 0.02em;
+    }
+
+    /* Main Content Columns with Shared Row Tracks */
+    .columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto auto minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) auto;
+      column-gap: 1.5vw;
+      row-gap: 1.1vh;
+      min-height: 0;
+      max-height: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .card {
+      grid-row: 1 / -1;
+      display: grid;
+      grid-template-rows: subgrid;
+      background-color: #ffffff;
+      border: 3px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 1.6vh 1.6vw;
+      min-height: 0;
+      max-height: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    /* Row 1: Price Highlight Callout */
+    .price-callout {
+      background-color: #ecfdf5;
+      border-left: 0.45vw solid #15803d;
+      border-radius: 6px;
+      padding: 1.1vh 1.3vw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1vw;
+      min-height: 0;
+    }
+
+    .price-text {
+      font-size: clamp(1.05rem, 1.35vw, 1.6rem);
+      font-weight: 700;
+      color: #14532d;
+      line-height: 1.25;
+    }
+
+    .price-badge {
+      background-color: #15803d;
+      color: #ffffff;
+      font-size: clamp(1.45rem, 2.1vw, 2.5rem);
+      font-weight: 800;
+      padding: 0.45vh 1.1vw;
+      border-radius: 8px;
+      white-space: nowrap;
+      line-height: 1.1;
+    }
+
+    /* Row 2: Section Title */
+    .section-title {
+      font-size: clamp(1.15rem, 1.5vw, 1.8rem);
+      font-weight: 700;
+      color: #0369a1;
+      display: flex;
+      align-items: center;
+      gap: 0.5vw;
+      line-height: 1.2;
+      padding-top: 0.3vh;
+    }
+
+    /* Rows 3–5: Aligned Criteria Items */
+    .criteria-item {
+      display: flex;
+      align-items: center;
+      gap: 0.9vw;
+      background-color: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 1vh 1.15vw;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .step-num {
+      background-color: #0369a1;
+      color: #ffffff;
+      font-size: clamp(0.95rem, 1.2vw, 1.4rem);
+      font-weight: 800;
+      width: 1.8em;
+      height: 1.8em;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .criteria-text {
+      font-size: clamp(0.98rem, 1.28vw, 1.52rem);
+      line-height: 1.3;
+      color: #1e293b;
+    }
+
+    /* Row 6: Important Conditions Callout with Equal Internal Bullet Tracks */
+    .notes-box {
+      background-color: #fef3c7;
+      border-left: 0.45vw solid #d97706;
+      border-radius: 6px;
+      padding: 1.1vh 1.3vw;
+      display: grid;
+      grid-template-rows: auto repeat(3, minmax(0, 1fr));
+      gap: 0.65vh;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .notes-title {
+      font-size: clamp(1rem, 1.3vw, 1.55rem);
+      font-weight: 700;
+      color: #92400e;
+      display: flex;
+      align-items: center;
+      gap: 0.45vw;
+      line-height: 1.2;
+    }
+
+    .note-row {
+      font-size: clamp(0.95rem, 1.2vw, 1.44rem);
+      line-height: 1.3;
+      color: #451a03;
+      display: flex;
+      align-items: center;
+      gap: 0.5vw;
+    }
+
+    .bullet-dot {
+      color: #d97706;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    /* Footer Banner */
+    .footer {
+      background-color: #0f172a;
+      color: #f8fafc;
+      border-radius: 10px;
+      padding: 1.1vh 1.6vw;
+      text-align: center;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35vh;
+    }
+
+    .footer-en {
+      font-size: clamp(0.92rem, 1.15vw, 1.38rem);
+      font-weight: 600;
+      line-height: 1.28;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5vw;
+    }
+
+    .footer-en .icon {
+      color: #38bdf8;
+    }
+
+    .zh-footer {
+      font-size: clamp(0.92rem, 1.15vw, 1.38rem);
+      color: #cbd5e1;
+      line-height: 1.28;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <h1>
+        Reduced-Fee Follow-up Consultations
+        <span>优惠复诊诊费</span>
+      </h1>
+      <div class="clinic-name">Dominion Medical Centre</div>
+    </header>
+
+    <!-- Main Bilingual Columns -->
+    <main class="columns">
+      <!-- English Card -->
+      <section class="card">
+        <div class="price-callout">
+          <div class="price-text">Eligible Follow-up Consultation Fee</div>
+          <div class="price-badge">$10</div>
+        </div>
+
+        <h2 class="section-title">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 11l3 3L22 4"></path>
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+          </svg>
+          All 3 Criteria Must Be Met
+        </h2>
+
+        <div class="criteria-item">
+          <span class="step-num">1</span>
+          <p class="criteria-text">Booked within <strong>7 calendar days</strong> of the original consultation.</p>
+        </div>
+
+        <div class="criteria-item">
+          <span class="step-num">2</span>
+          <p class="criteria-text">With the <strong>same doctor</strong> who conducted the original consultation.</p>
+        </div>
+
+        <div class="criteria-item">
+          <span class="step-num">3</span>
+          <p class="criteria-text">Relates to the <strong>same medical condition</strong> or clinical issue discussed originally.</p>
+        </div>
+
+        <div class="notes-box">
+          <div class="notes-title">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="8" x2="12" y2="12"></line>
+              <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+            Important Conditions
+          </div>
+          <div class="note-row"><span class="bullet-dot">&bull;</span><span>Applies to <strong>one follow-up only</strong> per original consultation.</span></div>
+          <div class="note-row"><span class="bullet-dot">&bull;</span><span>If criteria are not met or <strong>additional concerns</strong> are raised, the <strong>standard fee</strong> applies.</span></div>
+          <div class="note-row"><span class="bullet-dot">&bull;</span><span>Reception can assist with bookings, but <strong>eligibility is determined by the doctor</strong>.</span></div>
+        </div>
+      </section>
+
+      <!-- Simplified Chinese Card -->
+      <section class="card">
+        <div class="price-callout">
+          <div class="price-text">符合条件的复诊优惠费用</div>
+          <div class="price-badge">$10</div>
+        </div>
+
+        <h2 class="section-title">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 11l3 3L22 4"></path>
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+          </svg>
+          必须同时满足以下 3 项条件
+        </h2>
+
+        <div class="criteria-item">
+          <span class="step-num">1</span>
+          <p class="criteria-text">在原就诊日起 <strong>7 个自然日</strong> 内进行复诊。</p>
+        </div>
+
+        <div class="criteria-item">
+          <span class="step-num">2</span>
+          <p class="criteria-text">由原就诊的 <strong>同一位医生</strong> 接诊。</p>
+        </div>
+
+        <div class="criteria-item">
+          <span class="step-num">3</span>
+          <p class="criteria-text">仅针对原就诊时讨论的 <strong>同一病情或临床问题</strong>。</p>
+        </div>
+
+        <div class="notes-box">
+          <div class="notes-title">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="8" x2="12" y2="12"></line>
+              <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+            重要须知
+          </div>
+          <div class="note-row"><span class="bullet-dot">&bull;</span><span>每次原就诊仅限<strong>一次</strong>复诊适用此减免诊费</span></div>
+          <div class="note-row"><span class="bullet-dot">&bull;</span><span>如不符合上述条件或复诊时提出 <strong>其他健康问题</strong>，将按 <strong>标准诊费</strong> 收费。</span></div>
+          <div class="note-row"><span class="bullet-dot">&bull;</span><span>前台可协助预约，但 <strong>是否符合优惠资格由医生决定</strong>。</span></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-en">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+        </svg>
+        Please do not delay seeking medical attention when clinically necessary because of consultation fees.
+      </div>
+      <span class="zh-footer">如因病情需要就医，请勿因诊费问题而延误治疗。</span>
+    </footer>
+  </div>
+</body>
+</html>
+

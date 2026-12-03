@@ -1,0 +1,548 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Making the Most of Your Appointment - Dominion Medical Centre</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  background-color: #f8fafc;
+  color: #0f172a;
+}
+
+.container {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  width: 100%;
+  height: 100%;
+  padding: 1.8vh 2vw;
+  gap: 1.4vh;
+}
+
+/* Header */
+.header {
+  background-color: #4338ca;
+  color: #ffffff;
+  border-radius: 1.1vh;
+  padding: 1.2vh 1.8vw;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header-title {
+  font-size: min(2.15vw, 3.7vh);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+
+.header-title span {
+  color: #c7d2fe;
+  margin-left: 1vw;
+  font-weight: 700;
+}
+
+.clinic-name {
+  font-size: min(1.4vw, 2.5vh);
+  font-weight: 600;
+  color: #e0e7ff;
+  white-space: nowrap;
+}
+
+/* Main content */
+.columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5vw;
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+.card {
+  background: #ffffff;
+  border: 0.28vh solid #cbd5e1;
+  border-radius: 1.1vh;
+  padding: 1.8vh 1.8vw;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+  gap: 1.2vh;
+}
+
+.card-top {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.9vw;
+  border-bottom: 0.2vh solid #e2e8f0;
+  padding-bottom: 1.1vh;
+  margin-bottom: 1.2vh;
+  flex-shrink: 0;
+}
+
+.icon-badge {
+  background-color: #eef2ff;
+  color: #4338ca;
+  border: 0.2vh solid #c7d2fe;
+  border-radius: 0.9vh;
+  width: 5.2vh;
+  height: 5.2vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.icon-badge svg {
+  width: 65%;
+  height: 65%;
+  display: block;
+}
+
+.card-header h2 {
+  font-size: min(1.9vw, 3.3vh);
+  font-weight: 800;
+  color: #1e1b4b;
+  line-height: 1.15;
+}
+
+/* Key rule */
+.rule-banner {
+  background-color: #eef2ff;
+  border: 0.2vh solid #c7d2fe;
+  border-radius: 0.8vh;
+  padding: 1.1vh 1.2vw;
+  margin-bottom: 1.3vh;
+  font-size: min(1.42vw, 2.5vh);
+  line-height: 1.3;
+  color: #1e1b4b;
+  flex-shrink: 0;
+}
+
+.rule-banner strong {
+  font-weight: 800;
+  color: #312e81;
+}
+
+/* Double appointment section */
+.sub-label {
+  font-size: min(1.32vw, 2.3vh);
+  font-weight: 800;
+  color: #475569;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin-bottom: 0.9vh;
+  flex-shrink: 0;
+}
+
+.double-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 0.9vh 0.9vw;
+  flex: 1;
+  min-height: 0;
+}
+
+.double-box {
+  background-color: #f8fafc;
+  border: 0.2vh solid #e2e8f0;
+  border-radius: 0.8vh;
+  padding: 0.8vh 1vw;
+  display: flex;
+  align-items: center;
+  gap: 0.7vw;
+  font-size: min(1.34vw, 2.35vh);
+  font-weight: 700;
+  color: #0f172a;
+  min-height: 0;
+  line-height: 1.22;
+}
+
+/* SVG icons */
+.svg-icon {
+  width: min(2.1vw, 3.5vh);
+  height: min(2.1vw, 3.5vh);
+  min-width: 2.6vh;
+  min-height: 2.6vh;
+  flex-shrink: 0;
+  color: #4338ca;
+}
+
+.svg-icon svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+svg {
+  overflow: visible;
+}
+
+/* Callouts */
+.callouts {
+  display: flex;
+  flex-direction: column;
+  gap: 1vh;
+  flex-shrink: 0;
+}
+
+.callout-tip {
+  background-color: #f0fdf4;
+  border-left: 0.45vw solid #15803d;
+  border-radius: 0.6vh;
+  padding: 1.1vh 1.3vw;
+  font-size: min(1.32vw, 2.3vh);
+  line-height: 1.3;
+  color: #14532d;
+  font-weight: 600;
+}
+
+.callout-tip strong {
+  font-weight: 800;
+  color: #052e16;
+}
+
+.callout-note {
+  background-color: #fef3c7;
+  border-left: 0.45vw solid #d97706;
+  border-radius: 0.6vh;
+  padding: 1.1vh 1.3vw;
+  font-size: min(1.3vw, 2.25vh);
+  line-height: 1.3;
+  color: #78350f;
+  font-weight: 600;
+}
+
+.callout-note strong {
+  font-weight: 800;
+  color: #451a03;
+}
+
+/* Footer */
+.footer {
+  background-color: #0f172a;
+  color: #ffffff;
+  border-radius: 1vh;
+  padding: 1.05vh 1.6vw;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35vh;
+}
+
+.en-footer {
+  font-size: min(1.32vw, 2.3vh);
+  font-weight: 700;
+  color: #f8fafc;
+  line-height: 1.2;
+}
+
+.zh-footer {
+  font-size: min(1.22vw, 2.15vh);
+  font-weight: 600;
+  color: #cbd5e1;
+  line-height: 1.2;
+}
+
+@media print {
+  html, body {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-title">
+      One Appointment = One Main Issue
+      <span>每次预约聚焦一个主要健康问题</span>
+    </div>
+    <div class="clinic-name">Dominion Medical Centre</div>
+  </header>
+
+  <!-- Bilingual columns -->
+  <main class="columns">
+
+    <!-- ENGLISH CARD -->
+    <section class="card">
+
+      <div class="card-top">
+
+        <div class="card-header">
+
+          <div class="icon-badge">
+            <!-- Stopwatch SVG -->
+            <svg viewBox="0 0 48 48" fill="none"
+                 stroke="currentColor" stroke-width="3"
+                 stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="24" cy="27" r="17"/>
+              <path d="M24 10V5M18 5H30"/>
+              <path d="M24 17V27L32 32"/>
+              <path d="M37 14L41 10"/>
+            </svg>
+          </div>
+
+          <h2>Standard 15-Minute Consultations</h2>
+        </div>
+
+        <div class="rule-banner">
+          A standard appointment is <strong>15 minutes</strong>
+          and works best for <strong>1 to 2 main concerns</strong>.
+        </div>
+
+        <div class="sub-label">
+          Consider Booking a Double Appointment (30 Mins) For:
+        </div>
+
+        <div class="double-grid">
+
+          <!-- Clipboard -->
+          <div class="double-box">
+            <span class="svg-icon">
+              <svg viewBox="0 0 48 48" fill="none"
+                   stroke="currentColor" stroke-width="3"
+                   stroke-linecap="round" stroke-linejoin="round">
+                <rect x="9" y="8" width="30" height="36" rx="3"/>
+                <path d="M18 8V5H30V8"/>
+                <path d="M16 18H32M16 26H32M16 34H27"/>
+                <path d="M16 18L18 20L21 16"/>
+              </svg>
+            </span>
+            Multiple or Complex Health Issues
+          </div>
+
+          <!-- Car -->
+          <div class="double-box">
+            <span class="svg-icon">
+              <svg viewBox="0 0 48 48" fill="none"
+                   stroke="currentColor" stroke-width="3"
+                   stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 29L11 17C12 14 14 12 17 12H31C34 12 36 14 37 17L41 29"/>
+                <path d="M5 29H43V39H5V29Z"/>
+                <path d="M12 29L16 21H32L36 29"/>
+                <circle cx="13" cy="36" r="3"/>
+                <circle cx="35" cy="36" r="3"/>
+                <path d="M5 32H2M43 32H46"/>
+              </svg>
+            </span>
+            Driver Licence or Insurance Medicals
+          </div>
+
+          <!-- Medical dressing -->
+          <div class="double-box">
+            <span class="svg-icon">
+              <svg viewBox="0 0 48 48" fill="none"
+                   stroke="currentColor" stroke-width="3"
+                   stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 7L41 31C44 34 44 38 41 41C38 44 34 44 31 41L7 17C4 14 4 10 7 7C10 4 14 4 17 7Z"/>
+                <path d="M17 31L31 17"/>
+                <path d="M19 19L22 22M25 25L28 28"/>
+                <path d="M12 12L14 14M34 34L36 36"/>
+              </svg>
+            </span>
+            Minor Procedures or Skin Checks
+          </div>
+
+          <!-- Brain -->
+          <div class="double-box">
+            <span class="svg-icon">
+              <svg viewBox="0 0 48 48" fill="none"
+                   stroke="currentColor" stroke-width="3"
+                   stroke-linecap="round" stroke-linejoin="round">
+                <path d="M24 7C17 2 10 9 12 15C5 18 7 28 13 30C10 38 18 43 24 39"/>
+                <path d="M24 7C31 2 38 9 36 15C43 18 41 28 35 30C38 38 30 43 24 39"/>
+                <path d="M24 7V40"/>
+                <path d="M13 19L19 22M35 19L29 22"/>
+                <path d="M14 31L20 29M34 31L28 29"/>
+              </svg>
+            </span>
+            Mental Health or Detailed Reviews
+          </div>
+
+        </div>
+      </div>
+
+      <!-- English callouts -->
+      <div class="callouts">
+
+        <div class="callout-tip">
+          <strong>Helpful Tip:</strong>
+          Mention your most important concern first so your doctor can prioritise it safely.
+        </div>
+
+        <div class="callout-note">
+          <strong>Additional Issues:</strong>
+          Extra non-urgent concerns may need a separate follow-up visit so other patients are not delayed.
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- CHINESE CARD -->
+    <section class="card">
+
+      <div class="card-top">
+
+        <div class="card-header">
+
+          <div class="icon-badge">
+            <!-- Stopwatch SVG -->
+            <svg viewBox="0 0 48 48" fill="none"
+                 stroke="currentColor" stroke-width="3"
+                 stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="24" cy="27" r="17"/>
+              <path d="M24 10V5M18 5H30"/>
+              <path d="M24 17V27L32 32"/>
+              <path d="M37 14L41 10"/>
+            </svg>
+          </div>
+
+          <h2>标准 15 分钟门诊时间说明</h2>
+        </div>
+
+        <div class="rule-banner">
+          每次标准门诊为 <strong>15 分钟</strong>，
+          最适合集中处理 <strong>1 至 2 个主要健康问题</strong>。
+        </div>
+
+        <div class="sub-label">
+          以下情况建议您下次预约双倍时段（30 分钟）：
+        </div>
+
+        <div class="double-grid">
+
+          <!-- Clipboard -->
+          <div class="double-box">
+            <span class="svg-icon">
+              <svg viewBox="0 0 48 48" fill="none"
+                   stroke="currentColor" stroke-width="3"
+                   stroke-linecap="round" stroke-linejoin="round">
+                <rect x="9" y="8" width="30" height="36" rx="3"/>
+                <path d="M18 8V5H30V8"/>
+                <path d="M16 18H32M16 26H32M16 34H27"/>
+                <path d="M16 18L18 20L21 16"/>
+              </svg>
+            </span>
+            多项或较复杂的健康问题
+          </div>
+
+          <!-- Car -->
+          <div class="double-box">
+            <span class="svg-icon">
+              <svg viewBox="0 0 48 48" fill="none"
+                   stroke="currentColor" stroke-width="3"
+                   stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 29L11 17C12 14 14 12 17 12H31C34 12 36 14 37 17L41 29"/>
+                <path d="M5 29H43V39H5V29Z"/>
+                <path d="M12 29L16 21H32L36 29"/>
+                <circle cx="13" cy="36" r="3"/>
+                <circle cx="35" cy="36" r="3"/>
+                <path d="M5 32H2M43 32H46"/>
+              </svg>
+            </span>
+            驾照体检或商业保险体检
+          </div>
+
+          <!-- Medical dressing -->
+          <div class="double-box">
+            <span class="svg-icon">
+              <svg viewBox="0 0 48 48" fill="none"
+                   stroke="currentColor" stroke-width="3"
+                   stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 7L41 31C44 34 44 38 41 41C38 44 34 44 31 41L7 17C4 14 4 10 7 7C10 4 14 4 17 7Z"/>
+                <path d="M17 31L31 17"/>
+                <path d="M19 19L22 22M25 25L28 28"/>
+                <path d="M12 12L14 14M34 34L36 36"/>
+              </svg>
+            </span>
+            门诊小手术或全身皮肤检查
+          </div>
+
+          <!-- Brain -->
+          <div class="double-box">
+            <span class="svg-icon">
+              <svg viewBox="0 0 48 48" fill="none"
+                   stroke="currentColor" stroke-width="3"
+                   stroke-linecap="round" stroke-linejoin="round">
+                <path d="M24 7C17 2 10 9 12 15C5 18 7 28 13 30C10 38 18 43 24 39"/>
+                <path d="M24 7C31 2 38 9 36 15C43 18 41 28 35 30C38 38 30 43 24 39"/>
+                <path d="M24 7V40"/>
+                <path d="M13 19L19 22M35 19L29 22"/>
+                <path d="M14 31L20 29M34 31L28 29"/>
+              </svg>
+            </span>
+            心理健康咨询或全面慢病评估
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Chinese callouts -->
+      <div class="callouts">
+
+        <div class="callout-tip">
+          <strong>就诊小贴士：</strong>
+          看诊开始时请先说明您最主要的不适，方便医生优先为您妥善处理。
+        </div>
+
+        <div class="callout-note">
+          <strong>其他非紧急问题：</strong>
+          为避免影响后续病人的就诊时间，多余的非紧急问题可能需要另行预约复诊。
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+
+    <div class="en-footer">
+      Need extra time next visit? You're welcome to book a Double Appointment at Reception (higher fee applies) &bull; 09-6204986
+    </div>
+
+    <div class="zh-footer">
+      下次就诊需要更长时间？欢迎向前台预约“双倍时段”（将收取相应双倍诊费） &bull; 电话：09-6204986
+    </div>
+
+  </footer>
+
+</div>
+
+</body>
+</html>
+

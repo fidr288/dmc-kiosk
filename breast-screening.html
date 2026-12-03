@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free National Breast Screening - Dominion Medical Centre</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", "Microsoft YaHei", sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+
+    .container {
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr) auto;
+      width: 100vw;
+      height: 100vh;
+      padding: 1.8vh 2vw;
+      gap: 1.4vh;
+    }
+
+    /* Header Banner - Health / Wellness Clinical Teal */
+    .header {
+      background-color: #0f766e;
+      color: #ffffff;
+      border-radius: 1.1vh;
+      padding: 1.2vh 1.8vw;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .header-title {
+      font-size: min(2.15vw, 3.7vh);
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      line-height: 1.15;
+    }
+    .header-title span {
+      color: #99f6e4;
+      margin-left: 1vw;
+      font-weight: 700;
+    }
+    .clinic-name {
+      font-size: min(1.4vw, 2.5vh);
+      font-weight: 600;
+      color: #ccfbf1;
+    }
+
+    /* Main Content Grid */
+    .columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5vw;
+      min-height: 0;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .card {
+      background: #ffffff;
+      border: 0.28vh solid #cbd5e1;
+      border-radius: 1.1vh;
+      padding: 1.9vh 1.9vw;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 0;
+      height: 100%;
+      overflow: hidden;
+      gap: 1.3vh;
+    }
+
+    .card-top {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      flex: 1;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 0.9vw;
+      border-bottom: 0.2vh solid #e2e8f0;
+      padding-bottom: 1.1vh;
+      margin-bottom: 1.4vh;
+      flex-shrink: 0;
+    }
+    .icon-badge {
+      background-color: #f0fdfa;
+      color: #0f766e;
+      border: 0.2vh solid #99f6e4;
+      border-radius: 0.9vh;
+      width: 5.2vh;
+      height: 5.2vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.8vh;
+      flex-shrink: 0;
+    }
+    .card-header h2 {
+      font-size: min(1.95vw, 3.4vh);
+      font-weight: 800;
+      color: #134e4a;
+      line-height: 1.15;
+    }
+
+    /* Key Points List */
+    .points {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1.8vh;
+      flex: 1;
+      justify-content: center;
+      min-height: 0;
+    }
+    .point-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1vw;
+    }
+    .point-bullet {
+      background-color: #0f766e;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: min(1.3vw, 2.3vh);
+      width: 3.6vh;
+      height: 3.6vh;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 0.2vh;
+    }
+    .point-text {
+      font-size: min(1.5vw, 2.65vh);
+      line-height: 1.35;
+      color: #1e293b;
+    }
+    .point-text strong {
+      color: #0f172a;
+      font-weight: 800;
+    }
+
+    /* Callout Boxes */
+    .callouts {
+      display: flex;
+      flex-direction: column;
+      gap: 1.1vh;
+      flex-shrink: 0;
+    }
+    .callout-free {
+      background-color: #ecfdf5;
+      border-left: 0.45vw solid #15803d;
+      border-radius: 0.6vh;
+      padding: 1.2vh 1.3vw;
+      font-size: min(1.38vw, 2.4vh);
+      line-height: 1.3;
+      color: #14532d;
+      font-weight: 600;
+    }
+    .callout-free strong {
+      font-weight: 800;
+      color: #052e16;
+    }
+
+    .callout-warn {
+      background-color: #fef3c7;
+      border-left: 0.45vw solid #d97706;
+      border-radius: 0.6vh;
+      padding: 1.2vh 1.3vw;
+      font-size: min(1.35vw, 2.35vh);
+      line-height: 1.3;
+      color: #78350f;
+      font-weight: 600;
+    }
+    .callout-warn strong {
+      font-weight: 800;
+      color: #451a03;
+    }
+
+    /* Footer Banner */
+    .footer {
+      background-color: #0f172a;
+      color: #ffffff;
+      border-radius: 1vh;
+      padding: 1.05vh 1.6vw;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35vh;
+    }
+    .en-footer {
+      font-size: min(1.32vw, 2.3vh);
+      font-weight: 700;
+      color: #f8fafc;
+      line-height: 1.2;
+    }
+    .zh-footer {
+      font-size: min(1.22vw, 2.15vh);
+      font-weight: 600;
+      color: #cbd5e1;
+      line-height: 1.2;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Header -->
+    <header class="header">
+      <div class="header-title">Free Breast Screening (BreastScreen Aotearoa) <span>免费全国乳腺癌筛查计划</span></div>
+      <div class="clinic-name">Dominion Medical Centre</div>
+    </header>
+
+    <!-- Bilingual Columns -->
+    <main class="columns">
+      <!-- English Card -->
+      <section class="card">
+        <div class="card-top">
+          <div class="card-header">
+            <div class="icon-badge">🎗️</div>
+            <h2>Early Detection Saves Lives</h2>
+          </div>
+
+          <ul class="points">
+            <li class="point-item">
+              <div class="point-bullet">✓</div>
+              <div class="point-text"><strong>Who is eligible:</strong> Women aged <strong>45 to 69</strong>, or aged <strong>70 to 74</strong> who qualify for the screening age extension.</div>
+            </li>
+            <li class="point-item">
+              <div class="point-bullet">✓</div>
+              <div class="point-text"><strong>How it works:</strong> A quick breast X-ray (<strong>mammogram</strong>) every <strong>2 years</strong> at a local clinic or mobile unit—no GP referral needed.</div>
+            </li>
+            <li class="point-item">
+              <div class="point-bullet">✓</div>
+              <div class="point-text"><strong>Why do it:</strong> Detects tiny breast cancers early, before you or your doctor can see or feel any changes.</div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="callouts">
+          <div class="callout-free">
+            <strong>100% Free:</strong> Mammograms and any follow-up checks are completely free for eligible women.
+          </div>
+          <div class="callout-warn">
+            <strong>Notice any changes?</strong> If you feel a lump, pain, or skin/nipple changes—see your GP right away, regardless of age.
+          </div>
+        </div>
+      </section>
+
+      <!-- Simplified Chinese Card -->
+      <section class="card">
+        <div class="card-top">
+          <div class="card-header">
+            <div class="icon-badge">🎗️</div>
+            <h2>及早发现，守护健康</h2>
+          </div>
+
+          <ul class="points">
+            <li class="point-item">
+              <div class="point-bullet">✓</div>
+              <div class="point-text"><strong>符合条件人群：</strong><strong>45 至 69 岁</strong>符合资格的女性，或 <strong>70 至 74 岁</strong>符合筛查年龄扩展资格的女性。</div>
+            </li>
+            <li class="point-item">
+              <div class="point-bullet">✓</div>
+              <div class="point-text"><strong>筛查方式：</strong><strong>每 2 年</strong>进行一次快捷的乳腺 X 光检查（<strong>Mammogram</strong>），无需全科医生（GP）转诊即可预约。</div>
+            </li>
+            <li class="point-item">
+              <div class="point-bullet">✓</div>
+              <div class="point-text"><strong>筛查目的：</strong>在肿块尚未被触摸或察觉前，及早发现微小病变，提高治愈率。</div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="callouts">
+          <div class="callout-free">
+            <strong>完全免费：</strong>符合条件的女性可免费接受乳腺 X 光检查及后续所需的进一步诊断。
+          </div>
+          <div class="callout-warn">
+            <strong>发现异常变化？</strong>若摸到乳房肿块、出现疼痛或皮肤/乳头变化，无论年龄大小，请立即预约全科医生就诊。
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Footer -->
+    <footer class="footer">
+      <div class="en-footer">Book your free mammogram: Call 0800 270 200  •  Visit healthnz.govt.nz (search "breast screening")</div>
+      <div class="zh-footer">免费预约热线：0800 270 200（可要求中文翻译服务）  •  或向我们的全科医生或护士咨询预约详情</div>
+    </footer>
+  </div>
+</body>
+</html>
+

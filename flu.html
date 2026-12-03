@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flu Immunisations | Dominion Medical Centre</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background-color: #f8fafc;
+    color: #0f172a;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  }
+
+  .container {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    width: 100vw;
+    height: 100vh;
+    padding: 2vh 2.2vw;
+    gap: 1.6vh;
+  }
+
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #0f766e;
+    color: #ffffff;
+    padding: 1.4vh 1.8vw;
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(15, 118, 110, 0.22);
+  }
+
+  header h1 {
+    font-size: clamp(1.85rem, 2.45vw, 2.9rem);
+    font-weight: 800;
+    line-height: 1.15;
+  }
+
+  header h1 span {
+    margin-left: 1vw;
+    font-size: clamp(1.45rem, 1.9vw, 2.3rem);
+    font-weight: 700;
+    color: #99f6e4;
+  }
+
+  header .clinic-name {
+    font-size: clamp(1.2rem, 1.55vw, 1.85rem);
+    font-weight: 600;
+    color: #ccfbf1;
+  }
+
+  .columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.6vw;
+    min-height: 0;
+    height: 100%;
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: #ffffff;
+    border: 3px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 2vh 1.8vw;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    gap: 1.2vh;
+    min-height: 0;
+    height: 100%;
+  }
+
+  .walkin-box {
+    background-color: #f0fdfa;
+    border-left: 0.45vw solid #0f766e;
+    padding: 1.3vh 1.3vw;
+    border-radius: 6px;
+  }
+
+  .walkin-title {
+    font-size: clamp(1.25rem, 1.62vw, 1.95rem);
+    font-weight: 800;
+    color: #0f766e;
+    margin-bottom: 0.35vh;
+  }
+
+  .walkin-text {
+    font-size: clamp(1.1rem, 1.42vw, 1.68rem);
+    line-height: 1.32;
+    font-weight: 600;
+    color: #0f172a;
+  }
+
+  .price-list {
+    display: grid;
+    grid-template-rows: repeat(4, minmax(0, 1fr));
+    border: 2px solid #cbd5e1;
+    border-radius: 8px;
+    overflow: hidden;
+    flex: 1;
+    min-height: 0;
+  }
+
+  .price-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 1.2vw;
+    border-bottom: 2px solid #cbd5e1;
+    min-height: 0;
+  }
+
+  .price-row:last-child {
+    border-bottom: none;
+  }
+
+  .price-row:nth-child(even) {
+    background-color: #f8fafc;
+  }
+
+  .price-row.free-row {
+    background-color: #ecfdf5;
+  }
+
+  .vaccine-name {
+    font-size: clamp(1.1rem, 1.4vw, 1.65rem);
+    font-weight: 700;
+    color: #1e293b;
+  }
+
+  .vaccine-fee {
+    font-size: clamp(1.3rem, 1.7vw, 2rem);
+    font-weight: 800;
+    color: #0f172a;
+    white-space: nowrap;
+    margin-left: 1vw;
+  }
+
+  .free-row .vaccine-name,
+  .free-row .vaccine-fee {
+    color: #15803d;
+  }
+
+  footer {
+    background-color: #0f172a;
+    color: #ffffff;
+    padding: 1.2vh 1.6vw;
+    border-radius: 10px;
+    font-size: clamp(1rem, 1.25vw, 1.48rem);
+    line-height: 1.32;
+    text-align: center;
+  }
+
+  footer strong {
+    color: #5eead4;
+    font-weight: 800;
+  }
+
+  footer .zh-footer {
+    display: block;
+    color: #e2e8f0;
+    margin-top: 0.25vh;
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>
+        Flu Immunisations <span>流感疫苗接种</span>
+      </h1>
+      <div class="clinic-name">Dominion Medical Centre</div>
+    </header>
+
+    <div class="columns">
+      <!-- English Column -->
+      <div class="card">
+        <div class="walkin-box">
+          <div class="walkin-title">Walk-In Clinic — No Appointment Needed</div>
+          <div class="walkin-text">
+            <strong>Mon – Fri:</strong> 10:00am – 12:00pm &amp; 2:00pm – 4:00pm<br>
+            Go directly to <strong>Room C2</strong> (at the rear of the clinic).
+          </div>
+        </div>
+
+        <div class="price-list">
+          <div class="price-row free-row">
+            <span class="vaccine-name">65+ yrs &amp; Eligible Chronic Conditions</span>
+            <span class="vaccine-fee">Free</span>
+          </div>
+          <div class="price-row">
+            <span class="vaccine-name">Standard Flu Vaccine</span>
+            <span class="vaccine-fee">$35</span>
+          </div>
+          <div class="price-row">
+            <span class="vaccine-name">Cell-Based Flu Vaccine</span>
+            <span class="vaccine-fee">$40</span>
+          </div>
+          <div class="price-row">
+            <span class="vaccine-name">Fluad (Recommended for 50+ yrs)</span>
+            <span class="vaccine-fee">$45</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chinese Column -->
+      <div class="card">
+        <div class="walkin-box">
+          <div class="walkin-title">免预约直接接种</div>
+          <div class="walkin-text">
+            <strong>周一至周五：</strong>上午 10:00 – 12:00 及 下午 2:00 – 4:00<br>
+            请直接前往<strong>诊所后方 C2 房</strong>。
+          </div>
+        </div>
+
+        <div class="price-list">
+          <div class="price-row free-row">
+            <span class="vaccine-name">65岁以上或符合条件的慢性病患者</span>
+            <span class="vaccine-fee">免费</span>
+          </div>
+          <div class="price-row">
+            <span class="vaccine-name">普通流感疫苗</span>
+            <span class="vaccine-fee">$35</span>
+          </div>
+          <div class="price-row">
+            <span class="vaccine-name">细胞培养流感疫苗</span>
+            <span class="vaccine-fee">$40</span>
+          </div>
+          <div class="price-row">
+            <span class="vaccine-name">Fluad 加强型疫苗（50岁以上适用）</span>
+            <span class="vaccine-fee">$45</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <strong>Available from 1 April 2026:</strong> Please check in at reception if you are unsure of your eligibility for a funded vaccine.
+      <span class="zh-footer"><strong>2026年4月1日起提供接种：</strong>如不确定是否符合公费免费接种资格，请向前台咨询。</span>
+    </footer>
+  </div>
+</body>
+</html>

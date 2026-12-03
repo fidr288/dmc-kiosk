@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lab Results Policy | Dominion Medical Centre</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background-color: #f8fafc;
+    color: #0f172a;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  }
+
+  .container {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    width: 100vw;
+    height: 100vh;
+    padding: 2vh 2.2vw;
+    gap: 1.5vh;
+  }
+
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #0369a1;
+    color: #ffffff;
+    padding: 1.4vh 1.8vw;
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(3, 105, 161, 0.22);
+  }
+
+  header h1 {
+    font-size: clamp(1.85rem, 2.45vw, 2.9rem);
+    font-weight: 800;
+    line-height: 1.15;
+  }
+
+  header h1 span {
+    margin-left: 1vw;
+    font-size: clamp(1.5rem, 1.95vw, 2.35rem);
+    font-weight: 700;
+    color: #bae6fd;
+  }
+
+  header .clinic-name {
+    font-size: clamp(1.2rem, 1.55vw, 1.85rem);
+    font-weight: 600;
+    color: #e0f2fe;
+  }
+
+  .columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.6vw;
+    min-height: 0;
+    height: 100%;
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: #ffffff;
+    border: 3px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 2vh 1.8vw;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    min-height: 0;
+    height: 100%;
+  }
+
+  ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1.1vh;
+    height: 100%;
+    justify-content: space-between;
+    min-height: 0;
+  }
+
+  li {
+    font-size: clamp(1.08rem, 1.38vw, 1.6rem);
+    line-height: 1.32;
+    font-weight: 500;
+    color: #1e293b;
+    padding-left: 1.6vw;
+    position: relative;
+  }
+
+  li::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    top: -0.15vh;
+    color: #0284c7;
+    font-size: clamp(1.35rem, 1.7vw, 1.95rem);
+    font-weight: 900;
+  }
+
+  li strong {
+    color: #0f172a;
+    font-weight: 800;
+  }
+
+  li.highlight {
+    background-color: #fef3c7;
+    border-left: 0.4vw solid #d97706;
+    padding: 1.1vh 1.2vw;
+    border-radius: 6px;
+    color: #0f172a;
+  }
+
+  li.highlight::before {
+    content: none;
+  }
+
+  footer {
+    background-color: #0f172a;
+    color: #ffffff;
+    padding: 1.2vh 1.6vw;
+    border-radius: 10px;
+    font-size: clamp(1.02rem, 1.3vw, 1.54rem);
+    line-height: 1.32;
+    text-align: center;
+  }
+
+  footer strong {
+    color: #38bdf8;
+    font-weight: 800;
+  }
+
+  footer .zh-footer {
+    display: block;
+    color: #e2e8f0;
+    margin-top: 0.25vh;
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>
+        Lab Results Policy <span>检查报告政策</span>
+      </h1>
+      <div class="clinic-name">Dominion Medical Centre</div>
+    </header>
+
+    <div class="columns">
+      <!-- English Column -->
+      <div class="card">
+        <ul>
+          <li>Due to <strong>The Privacy Act</strong>, we can only release your information to a nominated person with your consent.</li>
+          <li class="highlight">We do <strong>not</strong> routinely contact you if results are normal. However, if you have a <strong>significant abnormal result</strong>, we will always endeavour to contact you.</li>
+          <li>Please keep all <strong>contact details updated</strong> with reception so we can reach you.</li>
+          <li>If results are critical and you haven't heard back, please <strong>ring to check with a nurse</strong> (results can take up to a week).</li>
+          <li>Nurses are not qualified to interpret results in detail; you may need a <strong>doctor appointment</strong> to discuss your results.</li>
+        </ul>
+      </div>
+
+      <!-- Chinese Column -->
+      <div class="card">
+        <ul>
+          <li>根据<strong>《隐私法》</strong>，我们只能在您同意的情况下将您的个人资料透露给指定的人。</li>
+          <li class="highlight">如检查结果正常，我们<strong>通常不会</strong>主动联系您。如果您的检验报告有<strong>重大异常</strong>，我们将会主动尽力联络您。</li>
+          <li>若您的<strong>联系方式有任何变动</strong>（电话和电子邮件），请务必尽快通知前台更改。</li>
+          <li>如检验项目起到关键作用而您还未收到消息，请<strong>致电我们的护士</strong>核对（特殊检验结果可能需要数周）。</li>
+          <li>护士可能无法详细解释结果和治疗方法，在此情况下您需要<strong>预约医生</strong>讨论检验结果。</li>
+        </ul>
+      </div>
+    </div>
+
+    <footer>
+      <strong>Questions or Contact Updates:</strong> Phone <strong>09-6204986</strong> (Mon–Fri: 9am–1pm, 2pm–5pm) or email <strong>contact@dominionmedical.co.nz</strong>
+      <span class="zh-footer">咨询或更新联系方式：请致电前台 <strong>09-6204986</strong>（周一至周五 9am–1pm，2pm–5pm）或发送邮件至 <strong>contact@dominionmedical.co.nz</strong></span>
+    </footer>
+  </div>
+</body>
+</html>

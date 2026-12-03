@@ -1,0 +1,467 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>24/7 Online GP Care - Dominion Medical Centre</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  background-color: #f8fafc;
+  color: #0f172a;
+}
+
+.container {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  width: 100%;
+  height: 100%;
+  padding: 1.8vh 2vw;
+  gap: 1.4vh;
+}
+
+/* Header */
+.header {
+  background-color: #0284c7;
+  color: #ffffff;
+  border-radius: 1.1vh;
+  padding: 1.2vh 1.8vw;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header-title {
+  font-size: min(2.15vw, 3.7vh);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+
+.header-title span {
+  color: #bae6fd;
+  margin-left: 1vw;
+  font-weight: 700;
+}
+
+.clinic-name {
+  font-size: min(1.4vw, 2.5vh);
+  font-weight: 600;
+  color: #e0f2fe;
+  white-space: nowrap;
+}
+
+/* Main content */
+.columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5vw;
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+.card {
+  background: #ffffff;
+  border: 0.28vh solid #cbd5e1;
+  border-radius: 1.1vh;
+  padding: 1.9vh 1.9vw;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+  gap: 1.3vh;
+}
+
+.card-top {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.9vw;
+  border-bottom: 0.2vh solid #e2e8f0;
+  padding-bottom: 1.1vh;
+  margin-bottom: 1.4vh;
+  flex-shrink: 0;
+}
+
+.icon-badge {
+  background-color: #f0f9ff;
+  color: #0284c7;
+  border: 0.2vh solid #bae6fd;
+  border-radius: 0.9vh;
+  width: 5.2vh;
+  height: 5.2vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.icon-badge svg {
+  width: 68%;
+  height: 68%;
+  display: block;
+}
+
+.card-header h2 {
+  font-size: min(1.95vw, 3.4vh);
+  font-weight: 800;
+  color: #0c4a6e;
+  line-height: 1.15;
+}
+
+/* Key points */
+.points {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75vh;
+  flex: 1;
+  justify-content: center;
+  min-height: 0;
+}
+
+.point-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1vw;
+}
+
+.point-bullet {
+  background-color: #0284c7;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: min(1.3vw, 2.3vh);
+  width: 3.6vh;
+  height: 3.6vh;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 0.2vh;
+}
+
+.point-text {
+  font-size: min(1.48vw, 2.6vh);
+  line-height: 1.35;
+  color: #1e293b;
+}
+
+.point-text strong {
+  color: #0f172a;
+  font-weight: 800;
+}
+
+/* Callouts */
+.callouts {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1vh;
+  flex-shrink: 0;
+}
+
+.callout-fee {
+  background-color: #f0f9ff;
+  border-left: 0.45vw solid #0284c7;
+  border-radius: 0.6vh;
+  padding: 1.2vh 1.3vw;
+  font-size: min(1.35vw, 2.35vh);
+  line-height: 1.3;
+  color: #0c4a6e;
+  font-weight: 600;
+}
+
+.callout-fee strong {
+  font-weight: 800;
+  color: #082f49;
+}
+
+.callout-urgent {
+  background-color: #fff1f2;
+  border-left: 0.45vw solid #b91c1c;
+  border-radius: 0.6vh;
+  padding: 1.2vh 1.3vw;
+  font-size: min(1.35vw, 2.35vh);
+  line-height: 1.3;
+  color: #7f1d1d;
+  font-weight: 600;
+}
+
+.callout-urgent strong {
+  font-weight: 800;
+  color: #450a0a;
+}
+
+/* Footer */
+.footer {
+  background-color: #0f172a;
+  color: #ffffff;
+  border-radius: 1vh;
+  padding: 1.05vh 1.6vw;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35vh;
+}
+
+.en-footer {
+  font-size: min(1.32vw, 2.3vh);
+  font-weight: 700;
+  color: #f8fafc;
+  line-height: 1.2;
+}
+
+.zh-footer {
+  font-size: min(1.22vw, 2.15vh);
+  font-weight: 600;
+  color: #cbd5e1;
+  line-height: 1.2;
+}
+
+/* SVG rendering */
+svg {
+  overflow: visible;
+}
+
+@media print {
+  html, body {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-title">
+      24/7 Online GP Care (After Hours)
+      <span>24/7 线上医生问诊（下班时段）</span>
+    </div>
+    <div class="clinic-name">Dominion Medical Centre</div>
+  </header>
+
+  <!-- Bilingual columns -->
+  <main class="columns">
+
+    <!-- ENGLISH CARD -->
+    <section class="card">
+
+      <div class="card-top">
+
+        <div class="card-header">
+
+          <div class="icon-badge">
+            <!-- Online medical consultation computer SVG -->
+            <svg viewBox="0 0 48 48" fill="none"
+                 stroke="currentColor" stroke-width="2.8"
+                 stroke-linecap="round" stroke-linejoin="round">
+
+              <!-- Monitor -->
+              <rect x="3" y="4" width="42" height="29" rx="3"/>
+
+              <!-- Screen header -->
+              <path d="M8 10H40"/>
+
+              <!-- Doctor profile -->
+              <circle cx="24" cy="17" r="4"/>
+              <path d="M16 29C17 22 31 22 32 29"/>
+
+              <!-- Monitor stand -->
+              <path d="M24 33V40"/>
+              <path d="M16 44H32"/>
+              <path d="M19 40H29"/>
+
+              <!-- Online connection indicator -->
+              <circle cx="39" cy="7" r="1" fill="currentColor"/>
+
+            </svg>
+          </div>
+
+          <h2>Need a Doctor When We're Closed?</h2>
+        </div>
+
+        <ul class="points">
+
+          <li class="point-item">
+            <div class="point-bullet">✓</div>
+            <div class="point-text">
+              <strong>24/7 Video or Phone Consults:</strong>
+              Connect with a New Zealand-registered clinician evenings,
+              weekends, and public holidays.
+            </div>
+          </li>
+
+          <li class="point-item">
+            <div class="point-bullet">✓</div>
+            <div class="point-text">
+              <strong>How it helps:</strong>
+              Urgent medical advice, acute illnesses, and prescriptions
+              sent directly to your pharmacy.
+            </div>
+          </li>
+
+          <li class="point-item">
+            <div class="point-bullet">✓</div>
+            <div class="point-text">
+              <strong>Connected care:</strong>
+              Consultation notes are shared back with your regular GP
+              at Dominion Medical Centre.
+            </div>
+          </li>
+
+        </ul>
+
+      </div>
+
+      <div class="callouts">
+
+        <div class="callout-fee">
+          <strong>Consultation Fees Apply:</strong>
+          Costs vary by provider (usually <strong>free for under-14s</strong>,
+          with discounts for <strong>14–17s</strong> and <strong>CSC</strong> holders).
+        </div>
+
+        <div class="callout-urgent">
+          <strong>Medical Emergency?</strong>
+          For chest pain, breathing trouble, or serious injury,
+          call <strong>111</strong> immediately.
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- SIMPLIFIED CHINESE CARD -->
+    <section class="card">
+
+      <div class="card-top">
+
+        <div class="card-header">
+
+          <div class="icon-badge">
+            <!-- Online medical consultation computer SVG -->
+            <svg viewBox="0 0 48 48" fill="none"
+                 stroke="currentColor" stroke-width="2.8"
+                 stroke-linecap="round" stroke-linejoin="round">
+
+              <!-- Monitor -->
+              <rect x="3" y="4" width="42" height="29" rx="3"/>
+
+              <!-- Screen header -->
+              <path d="M8 10H40"/>
+
+              <!-- Doctor profile -->
+              <circle cx="24" cy="17" r="4"/>
+              <path d="M16 29C17 22 31 22 32 29"/>
+
+              <!-- Monitor stand -->
+              <path d="M24 33V40"/>
+              <path d="M16 44H32"/>
+              <path d="M19 40H29"/>
+
+              <!-- Online connection indicator -->
+              <circle cx="39" cy="7" r="1" fill="currentColor"/>
+
+            </svg>
+          </div>
+
+          <h2>诊所下班后需要看医生？</h2>
+        </div>
+
+        <ul class="points">
+
+          <li class="point-item">
+            <div class="point-bullet">✓</div>
+            <div class="point-text">
+              <strong>24/7 视频或电话问诊：</strong>
+              晚间、周末及公共假期均可在线预约新西兰注册医生或执业护士。
+            </div>
+          </li>
+
+          <li class="point-item">
+            <div class="point-bullet">✓</div>
+            <div class="point-text">
+              <strong>服务范围：</strong>
+              提供紧急医疗建议、常见急性病诊疗，电子处方可直接发送至您指定的药房。
+            </div>
+          </li>
+
+          <li class="point-item">
+            <div class="point-bullet">✓</div>
+            <div class="point-text">
+              <strong>病历衔接：</strong>
+              问诊记录可同步发回本诊所，方便您的家庭医生（GP）
+              持续跟进您的健康状况。
+            </div>
+          </li>
+
+        </ul>
+
+      </div>
+
+      <div class="callouts">
+
+        <div class="callout-fee">
+          <strong>可能产生问诊费用：</strong>
+          具体收费因服务商而异（<strong>14 岁以下儿童通常免费</strong>，
+          <strong>14–17 岁</strong>及持<strong>社区服务卡 CSC</strong>可享优惠）。
+        </div>
+
+        <div class="callout-urgent">
+          <strong>遇到紧急医疗情况？</strong>
+          如出现胸痛、呼吸困难或严重外伤，请立即拨打急救电话
+          <strong>111</strong>。
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+
+    <div class="en-footer">
+      Book online anytime at gpappointments.healthnz.govt.nz/book
+      &bull; Free 24/7 Nurse Advice: Healthline 0800 611 116
+    </div>
+
+    <div class="zh-footer">
+      在线预约网址：gpappointments.healthnz.govt.nz/book
+      &bull; 24小时免费健康热线 Healthline：0800 611 116（可要求中文翻译）
+    </div>
+
+  </footer>
+
+</div>
+
+</body>
+</html>
+

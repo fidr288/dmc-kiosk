@@ -1,0 +1,447 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Please Check In Upon Arrival - Dominion Medical Centre</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  background-color: #f8fafc;
+  color: #0f172a;
+}
+
+.container {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  width: 100%;
+  height: 100%;
+  padding: 1.8vh 2vw;
+  gap: 1.4vh;
+}
+
+/* Header */
+.header {
+  background-color: #4338ca;
+  color: #ffffff;
+  border-radius: 1.1vh;
+  padding: 1.2vh 1.8vw;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header-title {
+  font-size: min(2.2vw, 3.8vh);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+
+.header-title span {
+  color: #c7d2fe;
+  margin-left: 1vw;
+  font-weight: 700;
+}
+
+.clinic-name {
+  font-size: min(1.4vw, 2.5vh);
+  font-weight: 600;
+  color: #e0e7ff;
+  white-space: nowrap;
+}
+
+/* Main content */
+.columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5vw;
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+.card {
+  background: #ffffff;
+  border: 0.28vh solid #cbd5e1;
+  border-radius: 1.1vh;
+  padding: 1.8vh 1.8vw;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+  gap: 1.2vh;
+}
+
+.card-top {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.9vw;
+  border-bottom: 0.2vh solid #e2e8f0;
+  padding-bottom: 1.1vh;
+  margin-bottom: 1.4vh;
+  flex-shrink: 0;
+}
+
+.icon-badge {
+  background-color: #eef2ff;
+  color: #4338ca;
+  border: 0.2vh solid #c7d2fe;
+  border-radius: 0.9vh;
+  width: 5.2vh;
+  height: 5.2vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.icon-badge svg {
+  width: 68%;
+  height: 68%;
+  display: block;
+}
+
+/* Headings */
+.card-header h2 {
+  font-size: min(2vw, 3.5vh);
+  font-weight: 800;
+  color: #1e1b4b;
+  line-height: 1.15;
+}
+
+/* Steps */
+.steps {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1.6vh;
+  flex: 1;
+  justify-content: center;
+  min-height: 0;
+}
+
+.step-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1vw;
+}
+
+.step-num {
+  background-color: #4338ca;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: min(1.35vw, 2.4vh);
+  width: 3.8vh;
+  height: 3.8vh;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 0.2vh;
+}
+
+.step-text {
+  font-size: min(1.55vw, 2.75vh);
+  line-height: 1.32;
+  color: #1e293b;
+}
+
+.step-text strong {
+  color: #0f172a;
+  font-weight: 800;
+}
+
+/* Callouts */
+.callouts {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1vh;
+  flex-shrink: 0;
+}
+
+.callout-warn {
+  background-color: #fef3c7;
+  border-left: 0.45vw solid #d97706;
+  border-radius: 0.6vh;
+  padding: 1.2vh 1.3vw;
+  font-size: min(1.4vw, 2.45vh);
+  line-height: 1.3;
+  color: #78350f;
+  font-weight: 600;
+}
+
+.callout-warn strong {
+  color: #451a03;
+  font-weight: 800;
+}
+
+.callout-help {
+  background-color: #eef2ff;
+  border-left: 0.45vw solid #4338ca;
+  border-radius: 0.6vh;
+  padding: 1.2vh 1.3vw;
+  font-size: min(1.4vw, 2.45vh);
+  line-height: 1.3;
+  color: #1e1b4b;
+  font-weight: 600;
+}
+
+.callout-help strong {
+  font-weight: 800;
+}
+
+/* Footer */
+.footer {
+  background-color: #0f172a;
+  color: #ffffff;
+  border-radius: 1vh;
+  padding: 1.1vh 1.6vw;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35vh;
+}
+
+.en-footer {
+  font-size: min(1.38vw, 2.4vh);
+  font-weight: 700;
+  color: #f8fafc;
+  line-height: 1.2;
+}
+
+.zh-footer {
+  font-size: min(1.28vw, 2.25vh);
+  font-weight: 600;
+  color: #cbd5e1;
+  line-height: 1.2;
+}
+
+/* SVG rendering */
+svg {
+  overflow: visible;
+}
+
+@media print {
+  html, body {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-title">
+      Please Check In Upon Arrival
+      <span>到达后请先自助登记</span>
+    </div>
+    <div class="clinic-name">Dominion Medical Centre</div>
+  </header>
+
+  <!-- Bilingual columns -->
+  <main class="columns">
+
+    <!-- ENGLISH CARD -->
+    <section class="card">
+
+      <div class="card-top">
+
+        <div class="card-header">
+
+          <div class="icon-badge">
+            <!-- Self-service check-in kiosk SVG -->
+            <svg viewBox="0 0 48 48" fill="none"
+                 stroke="currentColor" stroke-width="2.8"
+                 stroke-linecap="round" stroke-linejoin="round">
+
+              <!-- Screen -->
+              <rect x="7" y="3" width="34" height="29" rx="3"/>
+
+              <!-- Screen content -->
+              <path d="M12 9H36"/>
+              <circle cx="24" cy="17" r="4"/>
+              <path d="M17 27C18 22 30 22 31 27"/>
+
+              <!-- Stand -->
+              <path d="M24 32V39"/>
+              <path d="M16 43H32"/>
+              <path d="M19 39H29"/>
+
+            </svg>
+          </div>
+
+          <h2>Have You Checked In?</h2>
+        </div>
+
+        <ul class="steps">
+
+          <li class="step-item">
+            <div class="step-num">1</div>
+            <div class="step-text">
+              <strong>Use the Check-In Kiosk</strong>
+              at the clinic entrance before taking a seat.
+            </div>
+          </li>
+
+          <li class="step-item">
+            <div class="step-num">2</div>
+            <div class="step-text">
+              Follow the screen prompts to let your
+              <strong>doctor or nurse</strong> know you have arrived.
+            </div>
+          </li>
+
+          <li class="step-item">
+            <div class="step-num">3</div>
+            <div class="step-text">
+              Once checked in, please take a seat in the waiting area.
+            </div>
+          </li>
+
+        </ul>
+
+      </div>
+
+      <div class="callouts">
+
+        <div class="callout-warn">
+          <strong>Important:</strong>
+          If you sit down without checking in, our clinical team will not know you are here.
+        </div>
+
+        <div class="callout-help">
+          <strong>Need help?</strong>
+          If you have any trouble using the kiosk, please speak to our
+          <strong>Front Desk Reception</strong>.
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- SIMPLIFIED CHINESE CARD -->
+    <section class="card">
+
+      <div class="card-top">
+
+        <div class="card-header">
+
+          <div class="icon-badge">
+            <!-- Self-service check-in kiosk SVG -->
+            <svg viewBox="0 0 48 48" fill="none"
+                 stroke="currentColor" stroke-width="2.8"
+                 stroke-linecap="round" stroke-linejoin="round">
+
+              <!-- Screen -->
+              <rect x="7" y="3" width="34" height="29" rx="3"/>
+
+              <!-- Screen content -->
+              <path d="M12 9H36"/>
+              <circle cx="24" cy="17" r="4"/>
+              <path d="M17 27C18 22 30 22 31 27"/>
+
+              <!-- Stand -->
+              <path d="M24 32V39"/>
+              <path d="M16 43H32"/>
+              <path d="M19 39H29"/>
+
+            </svg>
+          </div>
+
+          <h2>您完成到达登记了吗？</h2>
+        </div>
+
+        <ul class="steps">
+
+          <li class="step-item">
+            <div class="step-num">1</div>
+            <div class="step-text">
+              入座候诊前，请先在诊所入口处的
+              <strong>自助登记机</strong>办理报到。
+            </div>
+          </li>
+
+          <li class="step-item">
+            <div class="step-num">2</div>
+            <div class="step-text">
+              按照屏幕提示操作，通知您的
+              <strong>医生或护士</strong>您已到达。
+            </div>
+          </li>
+
+          <li class="step-item">
+            <div class="step-num">3</div>
+            <div class="step-text">
+              完成登记后，请在候诊区就座等待叫号。
+            </div>
+          </li>
+
+        </ul>
+
+      </div>
+
+      <div class="callouts">
+
+        <div class="callout-warn">
+          <strong>重要提示：</strong>
+          若未办理登记直接入座，医护人员将无法得知您已到达，可能会耽误您的就诊。
+        </div>
+
+        <div class="callout-help">
+          <strong>需要帮助？</strong>
+          如果您在使用自助登记机时遇到任何困难，请随时前往
+          <strong>前台接待处</strong>寻求协助。
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+
+    <div class="en-footer">
+      Forgot to check in? Please head back to the entrance kiosk or see Reception right away.
+    </div>
+
+    <div class="zh-footer">
+      忘记登记了吗？请立即前往入口处自助登记机补办，或直接联系前台工作人员。
+    </div>
+
+  </footer>
+
+</div>
+
+</body>
+</html>
+
