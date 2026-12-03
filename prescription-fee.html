@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Repeat Prescription Fees · Dominion Medical Centre</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100vw;
+      height: 100vh;
+      max-height: 100vh;
+      overflow: hidden;
+      background-color: #f8fafc;
+      color: #0f172a;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    }
+
+    .icon {
+      width: 1.1em;
+      height: 1.1em;
+      display: inline-block;
+      vertical-align: -0.18em;
+      flex-shrink: 0;
+    }
+
+    .container {
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr);
+      width: 100vw;
+      height: 100vh;
+      max-height: 100vh;
+      padding: 2vh 2.2vw;
+      gap: 1.6vh;
+      overflow: hidden;
+    }
+
+    /* Header Banner */
+    .header {
+      background-color: #0369a1;
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 1.4vh 1.8vw;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .header h1 {
+      font-size: clamp(1.6rem, 2.25vw, 2.7rem);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: baseline;
+      gap: 0.9vw;
+    }
+
+    .header h1 span {
+      color: #bae6fd;
+      font-weight: 600;
+      font-size: 0.88em;
+    }
+
+    .clinic-brand {
+      font-size: clamp(1.1rem, 1.45vw, 1.75rem);
+      font-weight: 700;
+      color: #e0f2fe;
+      display: flex;
+      align-items: center;
+      gap: 0.5vw;
+    }
+
+    /* Bilingual Columns with Vertical Subgrid Alignment */
+    .columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto minmax(0, 1.4fr) auto minmax(0, 0.85fr);
+      column-gap: 1.5vw;
+      row-gap: 1.4vh;
+      min-height: 0;
+      max-height: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .card {
+      grid-row: 1 / -1;
+      display: grid;
+      grid-template-rows: subgrid;
+      background-color: #ffffff;
+      border: 3px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 2vh 1.6vw;
+      min-height: 0;
+      max-height: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      padding-bottom: 1.1vh;
+      border-bottom: 2px solid #e2e8f0;
+    }
+
+    .card-header h2 {
+      font-size: clamp(1.25rem, 1.6vw, 1.9rem);
+      font-weight: 700;
+      color: #0369a1;
+    }
+
+    /* CSS Grid Price Table */
+    .price-grid {
+      display: grid;
+      grid-template-rows: auto repeat(2, minmax(0, 1fr));
+      border: 2px solid #cbd5e1;
+      border-radius: 10px;
+      overflow: hidden;
+      min-height: 0;
+      height: 100%;
+    }
+
+    .price-row {
+      display: grid;
+      grid-template-columns: 1.55fr 0.8fr 0.8fr 0.85fr;
+      align-items: center;
+      min-height: 0;
+    }
+
+    .price-head {
+      background-color: #f1f5f9;
+      border-bottom: 2px solid #cbd5e1;
+      font-weight: 700;
+      font-size: clamp(0.95rem, 1.18vw, 1.38rem);
+      color: #334155;
+      padding: 1.1vh 0.9vw;
+    }
+
+    .price-body-row {
+      padding: 1.1vh 0.9vw;
+      background-color: #ffffff;
+    }
+
+    .price-body-row + .price-body-row {
+      border-top: 2px solid #e2e8f0;
+      background-color: #fff1f2;
+    }
+
+    .col-age {
+      text-align: center;
+    }
+
+    .service-title {
+      font-size: clamp(1.08rem, 1.38vw, 1.65rem);
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.25;
+    }
+
+    .service-sub {
+      font-size: clamp(0.92rem, 1.14vw, 1.34rem);
+      color: #475569;
+      margin-top: 0.3vh;
+      line-height: 1.2;
+    }
+
+    .price-val {
+      font-size: clamp(1.25rem, 1.62vw, 1.92rem);
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .price-free {
+      color: #15803d;
+      font-size: clamp(1.22rem, 1.58vw, 1.88rem);
+      font-weight: 800;
+    }
+
+    .price-urgent {
+      color: #b91c1c;
+      font-size: clamp(1.25rem, 1.62vw, 1.92rem);
+      font-weight: 800;
+    }
+
+    /* Compact Disclaimer Line */
+    .disclaimer-line {
+      font-size: clamp(0.94rem, 1.16vw, 1.36rem);
+      line-height: 1.32;
+      color: #334155;
+      padding: 0.2vh 0.2vw;
+    }
+
+    .disclaimer-line strong {
+      color: #9f1239;
+    }
+
+    /* Info Callout Block */
+    .callout {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border-radius: 8px;
+      padding: 1.4vh 1.4vw;
+      min-height: 0;
+      height: 100%;
+      overflow: hidden;
+      background-color: #f0f9ff;
+      border-left: 0.45vw solid #0284c7;
+    }
+
+    .callout-title {
+      font-size: clamp(1.08rem, 1.38vw, 1.62rem);
+      font-weight: 700;
+      margin-bottom: 0.55vh;
+      display: flex;
+      align-items: center;
+      gap: 0.45vw;
+      color: #0369a1;
+    }
+
+    .callout p {
+      font-size: clamp(1rem, 1.26vw, 1.48rem);
+      line-height: 1.35;
+      color: #1e293b;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Header -->
+    <header class="header">
+      <h1>
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+          <polyline points="14 2 14 8 20 8"/>
+          <line x1="12" y1="18" x2="12" y2="12"/>
+          <line x1="9" y1="15" x2="15" y2="15"/>
+        </svg>
+        Repeat Prescription Fees <span>重复处方（续方）收费标准</span>
+      </h1>
+      <div class="clinic-brand">Dominion Medical Centre</div>
+    </header>
+
+    <!-- Main Bilingual Columns -->
+    <main class="columns">
+      <!-- Left Card: English -->
+      <section class="card" aria-label="Repeat Prescription Fees in English">
+        <div class="card-header">
+          <h2>Repeat Script Charges</h2>
+        </div>
+
+        <div class="price-grid">
+          <div class="price-row price-head">
+            <div>Service Type</div>
+            <div class="col-age">0–13 yrs</div>
+            <div class="col-age">14–17 yrs</div>
+            <div class="col-age">18+ yrs</div>
+          </div>
+
+          <div class="price-row price-body-row">
+            <div>
+              <div class="service-title">Standard Script</div>
+              <div class="service-sub">3-day turnaround</div>
+            </div>
+            <div class="col-age"><span class="price-free">Free</span></div>
+            <div class="col-age"><span class="price-val">$10</span></div>
+            <div class="col-age"><span class="price-val">$15</span></div>
+          </div>
+
+          <div class="price-row price-body-row">
+            <div>
+              <div class="service-title">Urgent Script</div>
+              <div class="service-sub">Same-day (all ages)</div>
+            </div>
+            <div class="col-age"><span class="price-urgent">$20</span></div>
+            <div class="col-age"><span class="price-urgent">$20</span></div>
+            <div class="col-age"><span class="price-urgent">$20</span></div>
+          </div>
+        </div>
+
+        <p class="disclaimer-line">
+          <strong>* Enrolled patients only:</strong> Non-registered patients require a GP appointment and pay the full consultation fee.
+        </p>
+
+        <div class="callout">
+          <div class="callout-title">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+            How to Request &amp; Processing Hours
+          </div>
+          <p>Order early to avoid urgent fees. Submit your request on our website (<strong>www.dominionmedical.co.nz</strong>) or call the nurse on <strong>09-6204986</strong>. Processed during clinic hours: <strong>Mon–Fri, 9am–1pm &amp; 2pm–5pm</strong>.</p>
+        </div>
+      </section>
+
+      <!-- Right Card: Simplified Chinese -->
+      <section class="card" aria-label="重复处方收费标准（简体中文）">
+        <div class="card-header">
+          <h2>重复处方（续方）收费</h2>
+        </div>
+
+        <div class="price-grid">
+          <div class="price-row price-head">
+            <div>处方类型</div>
+            <div class="col-age">0–13 岁</div>
+            <div class="col-age">14–17 岁</div>
+            <div class="col-age">18+ 岁</div>
+          </div>
+
+          <div class="price-row price-body-row">
+            <div>
+              <div class="service-title">常规重复处方</div>
+              <div class="service-sub">3天处理时间</div>
+            </div>
+            <div class="col-age"><span class="price-free">免费</span></div>
+            <div class="col-age"><span class="price-val">$10</span></div>
+            <div class="col-age"><span class="price-val">$15</span></div>
+          </div>
+
+          <div class="price-row price-body-row">
+            <div>
+              <div class="service-title">当日加急处方</div>
+              <div class="service-sub">当天处理（所有年龄）</div>
+            </div>
+            <div class="col-age"><span class="price-urgent">$20</span></div>
+            <div class="col-age"><span class="price-urgent">$20</span></div>
+            <div class="col-age"><span class="price-urgent">$20</span></div>
+          </div>
+        </div>
+
+        <p class="disclaimer-line">
+          <strong>* 仅限本诊所注册病人：</strong> 非注册病人需预约医生问诊，并按完整会诊标准收费。
+        </p>
+
+        <div class="callout">
+          <div class="callout-title">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+            申请方式与处理时间
+          </div>
+          <p>建议提前几天申请以节省加急费用。请通过诊所网站（<strong>www.dominionmedical.co.nz</strong>）或致电护士（<strong>09-6204986</strong>）提交申请。仅在营业时间内处理：<strong>周一至周五 9am–1pm 及 2pm–5pm</strong>。</p>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
